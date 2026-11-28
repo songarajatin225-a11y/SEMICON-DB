@@ -757,3 +757,44 @@ The bundle is 411 KB gzipped.
 - Passcode screen: 17 / 17 with the passcode supplied by environment variable.
 
 **Correction:** the Batch 18 summary said facilities spanned 16 countries; the correct figure was 17, as the home page shows.
+
+### Batch 20 (28 Nov 2026): Austria, France, UK, Poland and Italy sites; France and Canada programmes; more equipment models
+
+- **New event type, `OWNERSHIP_CHANGE`:** a non-stage event, like `OPENING_CEREMONY`. It is kept in the status history but never sets the status, because a change of owner says nothing about whether a fab is producing. It has a label in the facility view, the data build's comment lists it, and the status test treats it as non-stage.
+- **5 facilities (FAC-000077 to FAC-000081).** Four are in countries that had no facilities before (Austria, France, the United Kingdom and Poland), so facilities now span 21 countries.
+  - Infineon 300 mm power fab, Villach: construction from Nov 2018; opened 17 Sept 2021; €1.6 billion.
+  - STMicroelectronics–GlobalFoundries joint 300 mm fab, Crolles: announced Jul 2022; EU-approved 2023; €7.5 billion. It stays at **approved**: GlobalFoundries reportedly slowed its participation in 2025, but only a secondary source says so, and no later status was found.
+  - Vishay Newport wafer fab: ownership changes in 2021 (to Nexperia) and Mar 2024 (to Vishay, about US$177 million, per Vishay's SEC filing). The fab ran before both purchases; its start date isn't in the sources, so the operational entry is dated to Vishay's acquisition and the notes say why.
+  - Intel Miękinia assembly and test project, Poland: announced Jun 2023 (up to US$4.6 billion); paused Sept 2024; **cancelled** 24 Jul 2025.
+  - STMicroelectronics Agrate 300 mm fab (R3): under construction in 2021; production since 2023, per ST's site page (month not given). Tower Semiconductor shares the cleanroom. Investment was not captured, so none is recorded.
+- **2 programmes:**
+  - France 2030 electronics strategy: close to €5 billion from Jul 2022 (eeNews reported €6 billion; both are recorded), plus a €550 million call in May 2026 linked to the IPCEI on advanced semiconductor technologies.
+  - Canada's Semiconductor Challenge Callout: C$150 million from Feb 2022, raised to C$250 million in Mar 2023. Sources disagree on which fund it sits in, and the record says so.
+- **10 models for makers that had none:**
+  - AJA ATC Orion (sputtering);
+  - Dynatex DTX-200 and GST-150 (scribe and break);
+  - Loadpoint MicroAce 66 and MicroAce Series 3 (dicing saws);
+  - Tazmo TWS, TWH and WH-BD (temporary bonding, debonding and bonding);
+  - Dr. Eberl OCTOPLUS (MBE);
+  - Semicore TriAxis (sputtering).
+  - The OCTOPLUS and TriAxis records are low confidence, because no official specifications were found.
+- **51 sources (S1290 to S1340):** all search-index evidence. Where a page's title was not captured, the record says so.
+
+**Counts:**
+
+| Entity | Count |
+|---|---:|
+| Facilities | 81 (in 21 countries) |
+| Countries | 38 |
+| Policy programmes | 30 |
+| Product families → models | 442 → 620 |
+| Sources | 1,342 |
+| Relationships | 6,686 |
+| Claims | 4,165 |
+| Conflicts | 12 |
+
+**Tests:**
+- `npm test`: 98 / 98, with 75 / 75 benchmark queries.
+- Smoke test: 151 / 151 routes.
+- Motion: 24 / 24.
+- Passcode screen: 17 / 17 with the passcode supplied by environment variable.
