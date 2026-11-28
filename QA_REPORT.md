@@ -327,3 +327,15 @@ The layout, routes and features are unchanged. Changes:
   - Smoke: 144 / 144 routes.
   - Motion: 24 / 24.
   - Gate: 17 / 17.
+
+## Batch 20 (28 Nov 2026)
+
+- **Data:** 5 facilities (one cancelled), 2 programmes and 10 models, with 51 sources. Build: 0 errors. The 74 new warnings are all `source.search_index` (51) or `source.date` (23). No new conflicts.
+- **New event type:** `OWNERSHIP_CHANGE`, a non-stage event. The status test was updated to treat it as non-stage.
+- **Caught in review:** Vishay's Nov 2023 purchase agreement had been recorded as an ownership change. It was not one, because ownership only passed at closing. It was replaced by Nexperia's 2021 purchase, and the agreement is kept in the notes.
+- **Checked in a screenshot:** the Newport page shows two ownership changes and the operational entry, with the investment figure linked to Vishay's SEC filing.
+- **Checks:**
+  - `npm test`: 98 / 98, with benchmark 75 / 75.
+  - Smoke: 151 / 151 routes.
+  - Motion: 24 / 24.
+  - Gate: 17 / 17.

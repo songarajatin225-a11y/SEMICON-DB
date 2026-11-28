@@ -417,6 +417,69 @@
     "MDL-000608"
    ],
    "top": 5
+  },
+  {
+   "q": "Villach",
+   "expect": [
+    "FAC-000077"
+   ],
+   "top": 5
+  },
+  {
+   "q": "Crolles",
+   "expect": [
+    "FAC-000078"
+   ],
+   "top": 5
+  },
+  {
+   "q": "Newport Wafer Fab",
+   "expect": [
+    "FAC-000079"
+   ],
+   "top": 5
+  },
+  {
+   "q": "Intel Poland",
+   "expect": [
+    "FAC-000080"
+   ],
+   "top": 10
+  },
+  {
+   "q": "Agrate",
+   "expect": [
+    "FAC-000081"
+   ],
+   "top": 5
+  },
+  {
+   "q": "ATC Orion",
+   "expect": [
+    "MDL-000611"
+   ],
+   "top": 5
+  },
+  {
+   "q": "MicroAce",
+   "expect": [
+    "MDL-000614"
+   ],
+   "top": 5
+  },
+  {
+   "q": "OCTOPLUS",
+   "expect": [
+    "MDL-000619"
+   ],
+   "top": 5
+  },
+  {
+   "q": "temporary bonding debonding",
+   "expect": [
+    "MDL-000617"
+   ],
+   "top": 25
   }
  ],
  "resolve": [
