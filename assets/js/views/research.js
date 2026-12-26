@@ -114,7 +114,7 @@ function research() {
 }
 
 // ----------------------------------------------------------------- policy / programme database
-const PTYPE = { INCENTIVE: "Incentive programme", TAX_CREDIT: "Tax credit", STATE_FUND: "State investment fund", STRATEGY: "Strategy / mission", RD_FUNDING: "R&D funding", EXPORT_CONTROL: "Export control" };
+const PTYPE = { INCENTIVE: "Incentive programme", TAX_CREDIT: "Tax credit", STATE_FUND: "State investment fund", STRATEGY: "Strategy / mission", RD_FUNDING: "R&D funding", EXPORT_CONTROL: "Export control", TARIFF: "Tariff" };
 function policy({ params }) {
   const P = DB.intel.programs || [], t = params.get("type");
   const rows = P.filter(p => !t || p.type === t);
