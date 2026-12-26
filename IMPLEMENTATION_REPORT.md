@@ -826,3 +826,11 @@ The bundle is 411 KB gzipped.
 - **34 new models:** Applied, Lam, DISCO, Advantest, Hwatsing, AccoTEST, Changchuan, SiCarrier, AlixLabs, Mi Equipment, GST, HIWIN and UniTest.
 - **Left out on purpose:** Lam's silicon component plant in India (no location published) and CXMT's possible second Beijing fab (only under consideration).
 - **Counts:** 116 facilities in 22 countries, 33 programmes, 467 families, 658 models, 1,477 sources, 6,993 relationships, 4,481 claims, 12 conflicts.
+
+## Batch 23 (26 Dec 2026)
+
+- **First models for companies that had none:** 46 models across Skyverse, AMIES, Leadmicro, Technoprobe, Pfeiffer, Particle Measuring Systems, Lighthouse, Lace, Inversion, Laserssel, Nitto, ZEUS, Ferrotec, Pentamaster, Omron, Canatu, UNISEM, NKT Photonics, Hymson and one new company, Rigaku. Companies without a model fell from 100 to 81.
+- **15 new sites (F117 to F131):** Samsung Onyang and Cheonan, DISCO Gohara and Haneda, Amkor K5 and Gwangju, two JCET plants in Lingang, Powertech Hsinchu, Mitsubishi Electric Kikuchi, X-FAB Lubbock, Entegris Colorado Springs and Kaohsiung, Absolics Covington, Canon Utsunomiya.
+- **1 new programme:** the US Section 232 semiconductor tariff, with a new "Tariff" type.
+- **Not recorded:** model names that a search could not confirm (for example for Wuhan Jingce, GPTC, E&R and U-Precision), and Tongfu's Suzhou plant, whose dates could not be confirmed.
+- **Counts:** 356 companies, 131 facilities in 22 countries, 34 programmes, 495 families, 704 models, 1,545 sources, 7,295 relationships, 4,699 claims, 12 conflicts.

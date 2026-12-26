@@ -360,3 +360,10 @@ The layout, routes and features are unchanged. Changes:
 - Smoke: 158 / 158 routes. Motion: 24 / 24. Gate: 20 / 20. Landing: 24 / 24, now including the final test step, the count behind every step and the home navigator's last step.
 - Checked in screenshots: the assembly steps at 1300 and 390 px, in dark mode and with WebGL disabled. Not tested: a physical phone or a real GPU.
 - All Batch 22 evidence is from titles and search-result summaries; pages were not read directly.
+
+## Batch 23 (26 Dec 2026)
+
+- `npm test`: 117 / 117, with benchmark 94 / 94. Build: 0 errors.
+- Smoke: 162 / 162 routes. Motion: 24 / 24. Landing: 24 / 24. Gate: 20 / 20.
+- The build caught a company ID clash (C0370 was already in use); the new company is C0371.
+- All Batch 23 evidence is from titles and search-result summaries; pages were not read directly.

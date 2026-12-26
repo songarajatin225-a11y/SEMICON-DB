@@ -571,6 +571,48 @@
     "MDL-000648"
    ],
    "top": 5
+  },
+  {
+   "q": "Absolics",
+   "expect": [
+    "FAC-000130"
+   ],
+   "top": 5
+  },
+  {
+   "q": "Samsung Onyang",
+   "expect": [
+    "FAC-000117"
+   ],
+   "top": 5
+  },
+  {
+   "q": "Rigaku",
+   "expect": [
+    "CMP-000371"
+   ],
+   "top": 5
+  },
+  {
+   "q": "VT-X950",
+   "expect": [
+    "MDL-000694"
+   ],
+   "top": 5
+  },
+  {
+   "q": "DR3000III",
+   "expect": [
+    "MDL-000683"
+   ],
+   "top": 5
+  },
+  {
+   "q": "UEFC-4900",
+   "expect": [
+    "MDL-000691"
+   ],
+   "top": 5
   }
  ],
  "resolve": [
