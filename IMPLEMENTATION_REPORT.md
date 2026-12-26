@@ -817,3 +817,12 @@ The bundle is 411 KB gzipped.
 - **Facilities:** a stage strip that filters the list, a country menu instead of a row of buttons, and a progress track on each site. Stages without a dated source are shown as such.
 - **Lists and records:** exports and secondary record actions moved into menus; duplicate counts and titles removed; conflict notices are calmer.
 - **Fixed:** sideways scrolling on the facilities page (desktop) and companies page (phone).
+
+## From wafer to finished chip, and Batch 22 (26 Dec 2026)
+
+- **Landing story:** it now runs past dicing to final test, with 13 steps instead of six. New: thinning, die attach, stacking, bonding, moulding, marking and singulation, final test. Each links to its process page with the number of models behind it.
+- **Home navigator:** the same 13 steps, in two groups: wafer fab, and assembly and test (ATMP).
+- **27 new sites (F090 to F116):** equipment makers' plants and R&D centres (Applied, ASML, KLA, Lam, Tokyo Electron, ASM, SCREEN, Hanmi), silicon wafer plants (Siltronic, SK siltron), and fabs and packaging plants (CXMT, Viettel, FPT, TI, Micron, Toshiba, ASE, Nexchip, Hua Hong, ROHM).
+- **34 new models:** Applied, Lam, DISCO, Advantest, Hwatsing, AccoTEST, Changchuan, SiCarrier, AlixLabs, Mi Equipment, GST, HIWIN and UniTest.
+- **Left out on purpose:** Lam's silicon component plant in India (no location published) and CXMT's possible second Beijing fab (only under consideration).
+- **Counts:** 116 facilities in 22 countries, 33 programmes, 467 families, 658 models, 1,477 sources, 6,993 relationships, 4,481 claims, 12 conflicts.

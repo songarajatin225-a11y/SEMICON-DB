@@ -25,6 +25,10 @@ t("landing counts match the database", ["companies", "models", "facilities", "so
 t("wafer canvas or its fallback is drawn", await p.evaluate(() => { const c = document.querySelector(".lp canvas"); return c.width > 300 || document.querySelector(".lp.no-gl") != null; }), "neither");
 await p.click(".lp-rail button[data-step='2']", { force: true }); await p.waitForFunction(() => document.querySelectorAll(".lp-step")[2].classList.contains("on") && document.querySelector(".lp").classList.contains("is-litho"), null, { timeout: 8000 }).catch(() => {});
 t("scrolling to lithography turns the light amber", await p.evaluate(() => document.querySelector(".lp").classList.contains("is-litho")), "not amber");
+const last = await p.locator(".lp-rail button").count() - 1;
+await p.click(`.lp-rail button[data-step='${last}']`, { force: true }); await p.waitForFunction(n => document.querySelectorAll(".lp-step")[n].classList.contains("on"), last, { timeout: 12000 }).catch(() => {});
+t("the story runs through to final test and draws the package", await p.evaluate(() => { const c = document.querySelectorAll(".lp-back canvas")[1], d = c.getContext("2d").getImageData(Math.round(c.width * .67), Math.round(c.height * .5), 1, 1).data; return document.querySelector(".lp-step.on h2").textContent === "Test it one last time" && d[3] > 200; }), await p.textContent(".lp-step.on h2"));
+t("every step links to a process and a model count", Object.keys(L.steps).length === last + 1 && Object.values(L.steps).every(s => s.n > 0 && /^PRS-/.test(s.id)), JSON.stringify(L.steps));
 await p.click(".lp-pause"); t("marquee can be paused", (await p.$eval(".lp-track", e => getComputedStyle(e).animationPlayState)) === "paused", "running");
 await p.click(".lp-nav [data-enter]"); await p.waitForSelector(".gate input");
 t("Enter opens the passcode screen", await p.evaluate(() => document.activeElement?.id === "gate-code" && document.querySelector(".lp").inert), "no focus or page still active");
@@ -39,6 +43,8 @@ t("an unlocked visitor goes straight in", !(await p.$(".lp")) && !(await p.$(".g
 t("home screen carries the wafer over", await p.evaluate(() => { const c = document.querySelector(".wn canvas"); return !!document.querySelector(".wn.no-gl") || c.width > 100; }), "no wafer");
 await p.click("[data-wn='2']");
 t("home wafer steps change the panel and its link", (await p.textContent(".wn-panel h2")) === "Print the pattern" && (await p.getAttribute(".wn-panel .btn", "href")) === `#/processes/${L.steps.lithography.id}` && (await p.textContent(".wn-panel .btn")).includes(` ${L.steps.lithography.n} `), await p.textContent(".wn-panel"));
+await p.click("[data-wn='12']");
+t("home navigator reaches final test", (await p.textContent(".wn-panel .btn")).includes(` ${L.steps.final.n} `), await p.textContent(".wn-panel"));
 await p.goBack(); await p.waitForSelector(".lp h1", { timeout: 15000 }).catch(() => {});
 t("Back from the app returns to the landing page", !!(await p.$(".lp h1")), p.url());
 await p.close();
