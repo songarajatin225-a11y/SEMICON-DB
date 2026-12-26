@@ -353,3 +353,10 @@ The layout, routes and features are unchanged. Changes:
 - `npm test`: 105 / 105, with benchmark 82 / 82. Build: 0 errors.
 - Smoke: 154 / 154 routes. Motion: 24 / 24. Gate: 20 / 20. Landing: 21 / 21, including Lock, landing links and the home wafer.
 - Checked in screenshots: light, dark and phone widths. Not tested: a physical phone or a real GPU.
+
+## From wafer to finished chip, and Batch 22 (26 Dec 2026)
+
+- `npm test`: 111 / 111, with benchmark 88 / 88. Build: 0 errors.
+- Smoke: 158 / 158 routes. Motion: 24 / 24. Gate: 20 / 20. Landing: 24 / 24, now including the final test step, the count behind every step and the home navigator's last step.
+- Checked in screenshots: the assembly steps at 1300 and 390 px, in dark mode and with WebGL disabled. Not tested: a physical phone or a real GPU.
+- All Batch 22 evidence is from titles and search-result summaries; pages were not read directly.

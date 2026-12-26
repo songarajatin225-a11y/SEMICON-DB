@@ -529,6 +529,48 @@
     "FAC-000074"
    ],
    "top": 10
+  },
+  {
+   "q": "Viettel fab",
+   "expect": [
+    "FAC-000092"
+   ],
+   "top": 5
+  },
+  {
+   "q": "EPIC Center",
+   "expect": [
+    "FAC-000090"
+   ],
+   "top": 5
+  },
+  {
+   "q": "SK siltron Gumi",
+   "expect": [
+    "FAC-000101"
+   ],
+   "top": 5
+  },
+  {
+   "q": "DFL7363",
+   "expect": [
+    "MDL-000634"
+   ],
+   "top": 5
+  },
+  {
+   "q": "STS8300",
+   "expect": [
+    "MDL-000640"
+   ],
+   "top": 5
+  },
+  {
+   "q": "Sax Forma",
+   "expect": [
+    "MDL-000648"
+   ],
+   "top": 5
   }
  ],
  "resolve": [

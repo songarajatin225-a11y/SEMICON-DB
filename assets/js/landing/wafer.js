@@ -61,6 +61,9 @@ void main(){
   colr *= mix(vec3(1.), vec3(1.08, .80, .36), uAmber * .85);
   colr = mix(colr, vec3(1., .97, .82), shot);
   colr = mix(colr, vec3(.97), .5 * smoothstep(.02, .0, abs(r - .988)) * (1. - uDice));
+  // seen from behind: bare silicon with the arcs left by the grinding wheel
+  float behind = step(0., dot(rd, n)), arc = .5 + .5 * sin(90. * (atan(p.y, p.x) + 1.1 * r) );
+  colr = mix(colr, mix(vec3(.34, .39, .43), vec3(.88, .92, .94), env) * (.93 + .07 * arc * detail * smoothstep(.05, .3, r)), behind);
   float alpha = mix(disc, die, smoothstep(0., .12, uDice));
   o = vec4(colr * alpha, alpha);
 }`;

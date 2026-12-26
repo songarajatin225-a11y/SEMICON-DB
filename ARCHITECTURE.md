@@ -76,6 +76,7 @@ Semantic landmarks, skip link, one `h1` per page (focused on navigation), labell
 - `data/landing.json` holds aggregate counts only, written by the build. No record data is fetched before unlocking.
 - "Enter" calls `ensureUnlocked({ onBack: true })`, which opens the passcode card over the page; Back or Escape closes it. After unlocking, `main.js` renders behind the landing page, which is then removed (with a view transition where supported).
 - `lock()` clears the unlock and goes to the bare address, so it always ends on the landing page. A page restored from the back cache while locked reloads.
-- `landing/process.js` holds the six process steps, shared by the landing page, the home screen wafer (`ui/wafer-nav.js`) and the build.
+- `landing/scene.js` hands over from the wafer (`wafer.js`, WebGL) to the package (`package.js`, 2D canvas) during die attach. Both are pure functions of the step state.
+- `landing/process.js` holds the 13 process steps (five wafer fab, eight assembly and test), shared by the landing page, the home screen wafer (`ui/wafer-nav.js`) and the build.
 - Both halves use the colour, type and radius tokens in `assets/css/app.css`; `landing.css` defines none of its own.
 - The font is Archivo (SIL OFL 1.1, licence in `assets/fonts/`), self-hosted.

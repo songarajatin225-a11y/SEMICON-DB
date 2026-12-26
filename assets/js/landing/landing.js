@@ -1,7 +1,7 @@
 // Public landing page, shown at the bare site address before the passcode screen.
 // It loads only aggregate counts (data/landing.json); no records are downloaded until the visitor is unlocked.
-import { createWafer } from "./wafer.js";
-import { STEPS, KEYS, HERO } from "./process.js";
+import { createScene } from "./scene.js";
+import { STEPS, KEYS, HERO, SWEEP } from "./process.js";
 
 const STATUS = [["ANNOUNCED", "Announced"], ["PLANNED", "Planned"], ["UNDER_CONSTRUCTION", "Under construction"], ["EQUIPMENT_INSTALLATION", "Tools going in"], ["PILOT", "Pilot"], ["PRODUCTION", "In production"]];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
@@ -15,7 +15,7 @@ function markup(L) {
   const site = Object.fromEntries(L.sites.map(s => [s.status, s.n])), top = Math.max(...STATUS.map(([k]) => site[k] || 0), 1);
   const items = L.groups.map(g => `<li>${esc(g)}</li>`).join("");
   return `
-  <div class="lp-back" aria-hidden="true"><div class="lp-amber"></div><div class="lp-disc"></div><canvas></canvas></div>
+  <div class="lp-back" aria-hidden="true"><div class="lp-amber"></div><div class="lp-disc"></div><canvas></canvas><canvas></canvas></div>
   <header class="lp-nav"><span class="lp-brand">${LOGO}SEMINEXUS</span>
     <nav aria-label="Page"><button type="button" data-to="story">Process</button><button type="button" data-to="inside">What’s inside</button></nav>
     <button type="button" class="lp-theme" data-theme-toggle aria-label="Switch colour theme"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
@@ -27,7 +27,7 @@ function markup(L) {
       <div class="lp-cta"><button type="button" class="lp-btn" data-enter>Enter the database</button><button type="button" class="lp-link" data-to="story">Follow a wafer</button></div>
     </div></section>
 
-    <section class="lp-story" id="lp-story" aria-label="How a wafer becomes chips"><div class="lp-pin">
+    <section class="lp-story" id="lp-story" aria-label="From bare silicon to a tested chip"><div class="lp-pin">
       <div class="lp-steps">${STEPS.map((s, i) => `<article class="lp-step${i ? "" : " on"}"><h2>${s.t}</h2><p>${s.d}</p><button type="button" class="lp-count" data-enter="#/processes/${L.steps[s.k].id}"><b>${n(L.steps[s.k].n)}</b> ${s.u} <span aria-hidden="true">→</span></button></article>`).join("")}</div>
       <ol class="lp-rail">${STEPS.map((s, i) => `<li><button type="button" data-step="${i}"${i ? "" : ' aria-current="step"'} aria-label="${s.t}"><i></i></button></li>`).join("")}</ol>
     </div></section>
@@ -62,7 +62,7 @@ export async function showLanding({ unlock, openApp, target = null }) {
   lp.className = "lp"; lp.innerHTML = markup(L); document.body.appendChild(lp);
   const $ = s => lp.querySelector(s), $$ = s => [...lp.querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const canvas = $("canvas"), wafer = createWafer(canvas); lp.classList.toggle("no-gl", !wafer);
+  const scene = createScene(...$$("canvas"), () => ({ w: innerWidth, h: innerHeight }), $(".lp-disc")); lp.classList.toggle("no-gl", !scene.gl);
   const story = $(".lp-story"), end = $(".lp-end"), solid = $(".lp-solid"), steps = $$(".lp-step"), ticks = $$(".lp-rail button"), amber = $(".lp-amber"), copy = $(".lp-copy");
   let alive = true, raf = 0, last = 0, spin = -.35, y = scrollY, px = 0, py = 0, tx = 0, ty = 0, step = 0, geo;
 
@@ -70,34 +70,33 @@ export async function showLanding({ unlock, openApp, target = null }) {
   function state() {
     const { w, h } = geo, small = w < 820, into = clamp(y / Math.max(1, geo.story)), run = clamp((y - geo.story) / geo.len) * STEPS.length;
     const i = Math.min(STEPS.length - 1, Math.floor(run)), f = clamp((run - i) / .72), from = i ? KEYS[i - 1] : KEYS[0], to = KEYS[i];
-    let s = Object.fromEntries(Object.keys(HERO).map(k => [k, mix(from[k], to[k], calm.matches ? 1 : k === "print" || k === "test" ? f : ease(clamp(f * 1.6)))]));
+    let s = Object.fromEntries(Object.keys(HERO).map(k => [k, mix(from[k], to[k], calm.matches ? 1 : SWEEP.has(k) ? f : ease(clamp(f * 1.6)))]));
     if (into < 1) Object.keys(HERO).forEach(k => (s[k] = mix(HERO[k], KEYS[0][k], ease(into))));
     const a = small ? { x: .5 * w, y: Math.max(.93 * h, geo.copy + .62 * w), size: .62 * w } : { x: .8 * w, y: .55 * h, size: Math.min(.6 * h, .37 * w) };
     const b = small ? { x: .5 * w, y: .36 * h, size: Math.min(.41 * w, .25 * h) } : { x: .67 * w, y: .51 * h, size: Math.min(.4 * h, .27 * w) };
     const t = ease(into); let pos = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), size: mix(a.size, b.size, t) };
     if (y > geo.solid) { s = { ...HERO }; pos = { x: .5 * w, y: h * 1.02, size: Math.min(.52 * h, .62 * w) }; }
-    pos.size *= 1 - .15 * s.dice;
     return { ...s, ...pos, shot: i === 2 && into === 1 && f > 0 && f < 1 && !calm.matches ? 1 : 0, i };
   }
   function paint() {
     const s = state();
     if (s.i !== step) { steps[step].classList.remove("on"); ticks[step].removeAttribute("aria-current"); step = s.i; steps[step].classList.add("on"); ticks[step].setAttribute("aria-current", "step"); }
     amber.style.opacity = s.amber; lp.classList.toggle("is-litho", s.amber > .5);
-    wafer?.draw({ ...s, spin, tiltX: -.42 + ty * .1, tiltY: .16 + tx * .14 });
+    scene.draw({ ...s, spin, tiltX: -.42 + ty * .1, tiltY: .16 + tx * .14 });
   }
   const covered = () => y > geo.solid && y + geo.h < geo.end;   // an opaque section hides the wafer completely
   function frame(now) {
     raf = 0; if (!alive) return;
     const dt = Math.min(64, now - last || 16); last = now;
     const k = 1 - Math.exp(-dt / 90); y = Math.abs(scrollY - y) > geo.h * 2 ? scrollY : mix(y, scrollY, k); tx = mix(tx, px, k * .5); ty = mix(ty, py, k * .5); spin += dt * .00004;
-    if (!covered()) { paint(); wafer?.pace(dt); }
+    if (!covered()) { paint(); scene.pace(dt); }
     wake();
   }
   function wake() { if (raf || !alive || document.hidden) return; if (calm.matches) { y = scrollY; paint(); return; } raf = requestAnimationFrame(frame); }
 
   const ac = new AbortController(), on = (t, e, f, o = {}) => t.addEventListener(e, f, { signal: ac.signal, ...o });
   on(window, "scroll", () => { lp.classList.toggle("scrolled", scrollY > 24); if (calm.matches) wake(); }, { passive: true });
-  on(window, "resize", () => { measure(); wafer?.resize(); wake(); });
+  on(window, "resize", () => { measure(); scene.resize(); wake(); });
   on(document, "visibilitychange", () => { last = 0; wake(); });
   on(calm, "change", wake);
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) on(window, "pointermove", e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
@@ -109,7 +108,7 @@ export async function showLanding({ unlock, openApp, target = null }) {
   document.fonts?.ready.then(() => { if (alive) { measure(); wake(); } });
 
   return new Promise(resolve => {
-    const close = () => { alive = false; cancelAnimationFrame(raf); ac.abort(); seen.disconnect(); wafer?.dispose(); lp.remove(); css.remove(); root.classList.remove("landing", "lp-ready"); scrollTo(0, 0); document.querySelector("#app h1")?.focus({ preventScroll: true }); };
+    const close = () => { alive = false; cancelAnimationFrame(raf); ac.abort(); seen.disconnect(); scene.dispose(); lp.remove(); css.remove(); root.classList.remove("landing", "lp-ready"); scrollTo(0, 0); document.querySelector("#app h1")?.focus({ preventScroll: true }); };
     const enter = async (from, route) => {
       if (lp.inert) return;
       lp.inert = true;

@@ -34,14 +34,14 @@
 .lp-copy>p{margin-top:26px;max-width:46ch;color:var(--lp-ink2);font-size:19px}
 .lp-cta{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:34px}
 
-.lp-story{height:760vh} .lp-pin{position:sticky;top:0;height:100svh;overflow:clip}
+.lp-story{height:1300vh} .lp-pin{position:sticky;top:0;height:100svh;overflow:clip}
 .lp-steps{position:absolute;left:max(24px,calc((100vw - 1240px)/2));top:50%;translate:0 -50%;width:min(460px,36vw);display:grid}
 .lp-step{grid-area:1/1;align-self:center;opacity:0;visibility:hidden}
 .lp-step.on{opacity:1;visibility:visible}
 .lp-step h2{font-size:clamp(36px,4.4vw,64px)} .lp-step p{margin-top:20px;font-size:19px;color:var(--lp-ink2)}
 .lp .lp-count{display:block;width:100%;margin-top:22px;padding:14px 0 0;border-top:1px solid var(--lp-line);font-size:16px;text-align:left} .lp-count:hover{text-decoration:underline;text-underline-offset:4px} .lp-count b{color:var(--lp-ink);font-size:22px;font-variant-numeric:tabular-nums;margin-right:4px}
 .lp-rail{position:absolute;right:max(16px,calc((100vw - 1240px)/2));top:50%;translate:0 -50%}
-.lp-rail button{display:grid;place-items:center end;width:44px;height:34px;padding:0}
+.lp-rail button{display:grid;place-items:center end;width:44px;height:min(34px,5.4svh);padding:0} .lp-rail li:nth-child(6){margin-top:14px}
 .lp-rail i{width:26px;height:3px;border-radius:2px;background:currentColor;opacity:.28;transform:scaleX(.5);transform-origin:right}
 .lp-rail [aria-current] i{opacity:1;transform:none}
 
@@ -92,7 +92,7 @@
   .lp-nav nav{display:none}
   .lp-hero{align-items:flex-start;padding-top:112px} .lp-copy{width:100%} .lp h1{font-size:clamp(42px,12.4vw,76px)} .lp-copy>p,.lp-step p{font-size:17px}
   .lp-steps{top:auto;bottom:7svh;translate:none;width:auto;right:60px} .lp-step{align-self:end} .lp-step p{margin-top:12px}
-  .lp-rail{right:8px;top:auto;bottom:8svh;translate:none}
+  .lp-rail{right:8px;top:auto;bottom:6svh;translate:none} .lp-rail button{height:26px}
   .lp-inside{padding-block:80px} .lp-h{margin-bottom:32px!important} .lp-bento>*{grid-column:1/-1;grid-row:auto;padding:22px}
   .lp-bars{grid-template-columns:1fr;gap:10px} .lp-bars li{grid-template:auto 12px/1fr auto;gap:4px 12px;font-size:15px} .lp-bars li span{grid-area:1/1} .lp-bars li b{grid-area:1/2;font-size:16px} .lp-bars li i{grid-area:2/1/3/3;width:calc(100%*var(--h));height:10px;transform-origin:left}
 }
