@@ -1,0 +1,1567 @@
+{
+ "batch": "Batch 21",
+ "created": "2026-12-26",
+ "method": "December 2026 refresh: new milestones for 12 existing facilities and two Indian programmes, eight new sites (TSMC Arizona fab 5 and Texas, Samsung Taylor, GlobalFoundries Malta, Terafab, Intel Fab 62, SJ Semiconductor), three programmes, SEMI's latest billings and forecast, and Advantest's December launches; titles and search-result summaries.",
+ "co": [],
+ "pr": [
+  {
+   "id": "P00621",
+   "co": "C0008",
+   "cn": "Advantest",
+   "cat": "A",
+   "eqid": "A33",
+   "eq": "Wafer Probing",
+   "fam": "Die-level prober",
+   "mdl": "HA1210",
+   "tech": "Die-level prober for singulated dies with thermal control and large-die handling; works with the V93000 SoC test system; co-developed with Tokyo Seimitsu (Accretech), per launch coverage",
+   "ps": "PS12",
+   "psn": "N/A",
+   "app": "Known-good-die screening before chiplet stacking",
+   "seg": "N/A",
+   "wafer": "N/A",
+   "thr": "N/A",
+   "acc": "N/A",
+   "lt": "N/A",
+   "ltc": "N/A",
+   "wl": "N/A",
+   "pw": "N/A",
+   "st": "NOT_DEPLOYED",
+   "mat": "N/A",
+   "mev": "N/A",
+   "ver": "PARTIALLY_VERIFIED",
+   "cl": "HIGH",
+   "src": "S1392;S1393",
+   "age": "UNDATED",
+   "teal": "N/A",
+   "price": "N/A",
+   "las": false,
+   "ls": "N/A",
+   "pd": "N/A",
+   "rr": "N/A",
+   "pe": "N/A",
+   "lmat": "N/A",
+   "scan": "N/A",
+   "motion": "N/A",
+   "dims": "N/A",
+   "thk": "N/A",
+   "note": "Launched 8 Dec 2026; sale planned for spring 2027. Throughput, die size and price not disclosed.",
+   "specs": []
+  },
+  {
+   "id": "P00622",
+   "co": "C0008",
+   "cn": "Advantest",
+   "cat": "C",
+   "eqid": "C40",
+   "eq": "IC Test",
+   "fam": "SoC test system",
+   "mdl": "MPVI128",
+   "tech": "High-density precision V/I module for the T2000 SoC test platform",
+   "ps": "PS16",
+   "psn": "N/A",
+   "app": "Analog IC test",
+   "seg": "N/A",
+   "wafer": "N/A",
+   "thr": "N/A",
+   "acc": "N/A",
+   "lt": "N/A",
+   "ltc": "N/A",
+   "wl": "N/A",
+   "pw": "N/A",
+   "st": "NOT_DEPLOYED",
+   "mat": "N/A",
+   "mev": "N/A",
+   "ver": "PARTIALLY_VERIFIED",
+   "cl": "HIGH",
+   "src": "S1394",
+   "age": "UNDATED",
+   "teal": "N/A",
+   "price": "N/A",
+   "las": false,
+   "ls": "N/A",
+   "pd": "N/A",
+   "rr": "N/A",
+   "pe": "N/A",
+   "lmat": "N/A",
+   "scan": "N/A",
+   "motion": "N/A",
+   "dims": "N/A",
+   "thk": "N/A",
+   "note": "A module for the T2000, not a standalone tester. Announced 1 Dec 2026; on sale from April 2027.",
+   "specs": []
+  },
+  {
+   "id": "P00623",
+   "co": "C0008",
+   "cn": "Advantest",
+   "cat": "C",
+   "eqid": "C39",
+   "eq": "Handler",
+   "fam": "Memory test handler",
+   "mdl": "M5241",
+   "tech": "Memory handler shown with the T5801 as a test cell for advanced memory",
+   "ps": "PS16",
+   "psn": "N/A",
+   "app": "High-power, high-density memory test for AI",
+   "seg": "N/A",
+   "wafer": "N/A",
+   "thr": "N/A",
+   "acc": "N/A",
+   "lt": "N/A",
+   "ltc": "N/A",
+   "wl": "N/A",
+   "pw": "N/A",
+   "st": "UNKNOWN",
+   "mat": "N/A",
+   "mev": "N/A",
+   "ver": "PARTIALLY_VERIFIED",
+   "cl": "MEDIUM",
+   "src": "S1395",
+   "age": "UNDATED",
+   "teal": "N/A",
+   "price": "N/A",
+   "las": false,
+   "ls": "N/A",
+   "pd": "N/A",
+   "rr": "N/A",
+   "pe": "N/A",
+   "lmat": "N/A",
+   "scan": "N/A",
+   "motion": "N/A",
+   "dims": "N/A",
+   "thk": "N/A",
+   "note": "From Advantest's SEMICON Japan 2026 preview; no product specifications found.",
+   "specs": []
+  },
+  {
+   "id": "P00624",
+   "co": "C0008",
+   "cn": "Advantest",
+   "cat": "C",
+   "eqid": "C40",
+   "eq": "IC Test",
+   "fam": "Memory test system",
+   "mdl": "T5801",
+   "tech": "Ultra-high-speed DRAM test system",
+   "ps": "PS16",
+   "psn": "N/A",
+   "app": "Advanced DRAM test",
+   "seg": "N/A",
+   "wafer": "N/A",
+   "thr": "N/A",
+   "acc": "N/A",
+   "lt": "N/A",
+   "ltc": "N/A",
+   "wl": "N/A",
+   "pw": "N/A",
+   "st": "UNKNOWN",
+   "mat": "N/A",
+   "mev": "N/A",
+   "ver": "PARTIALLY_VERIFIED",
+   "cl": "MEDIUM",
+   "src": "S1395",
+   "age": "UNDATED",
+   "teal": "N/A",
+   "price": "N/A",
+   "las": false,
+   "ls": "N/A",
+   "pd": "N/A",
+   "rr": "N/A",
+   "pe": "N/A",
+   "lmat": "N/A",
+   "scan": "N/A",
+   "motion": "N/A",
+   "dims": "N/A",
+   "thk": "N/A",
+   "note": "From Advantest's SEMICON Japan 2026 preview; specifications not captured.",
+   "specs": []
+  }
+ ],
+ "src": [
+  {
+   "id": "S1341",
+   "url": "https://www.inelectronics.co.uk/tsmc-breaks-ground-on-fifth-arizona-fab/",
+   "title": "TSMC breaks ground on fifth Arizona fab",
+   "pub": "IN Electronics",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1342",
+   "url": "https://cleanroomtechnology.com/tsmc-breaks-ground-on-fifth-arizona-semiconductor-fab",
+   "title": "TSMC breaks ground on fifth Arizona semiconductor fab as US investment reaches $265bn",
+   "pub": "Cleanroom Technology",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1343",
+   "url": "https://dig.watch/updates/tsmc-breaks-ground-on-fifth-semiconductor-fab",
+   "title": "Fifth TSMC semiconductor fab begins construction in Arizona",
+   "pub": "Digital Watch Observatory",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1344",
+   "url": "https://focustaiwan.tw/business/202612170006",
+   "title": "TSMC plans US$22.6 billion 2nm chip fab in Texas",
+   "pub": "Focus Taiwan (CNA)",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-12-17",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1345",
+   "url": "https://www.hpcwire.com/aiwire/2026/12/18/tsmc-announces-plan-to-build-and-operate-an-advanced-semiconductor-fab-in-texas/",
+   "title": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
+   "pub": "AIwire (HPCwire)",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-12-18",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1346",
+   "url": "https://qz.com/samsung-texas-chip-fabs-133-billion-investment-121626",
+   "title": "Samsung adds three Texas chip fabs in up to $133 billion buildout",
+   "pub": "Quartz",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-12-16",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1347",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/samsung-expands-taylor-texas-site-to-five-fabs-in-up-to-usd133-billion-plan-adds-2nm-and-below-logic-hbm-base-dies-and-packaging-support",
+   "title": "Samsung expands Taylor, Texas site to five fabs in up to $133 billion plan — adds 2nm-and-below logic, HBM base dies, and packaging support",
+   "pub": "Tom's Hardware",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1348",
+   "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+   "title": "Samsung to add 3 more fabs in Texas, investment increases to $133 bil.",
+   "pub": "The Korea Times",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-12-17",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1349",
+   "url": "https://gf.com/news-and-events/news/globalfoundries-selected-to-operate-two-new-semiconductor-fabs-in-new-york-under-landmark-us-japan-initiative/",
+   "title": "GlobalFoundries selected to operate two new semiconductor fabs in New York under landmark U.S.-Japan initiative",
+   "pub": "GlobalFoundries",
+   "type": "Press release (company)",
+   "tier": 1,
+   "date": "2026-10-14",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1350",
+   "url": "https://gf.com/news-and-events/news/globalfoundries-breaks-ground-on-first-new-semiconductor-fab-under-landmark-us-japan-initiative/",
+   "title": "GlobalFoundries breaks ground on first new semiconductor fab under landmark U.S.-Japan initiative",
+   "pub": "GlobalFoundries",
+   "type": "Press release (company)",
+   "tier": 1,
+   "date": "2026-11-13",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1351",
+   "url": "https://www.manufacturingdive.com/news/globalfoundries-us-japan-trade-deal-chips-malta-new-york-fabs/832953/",
+   "title": "GlobalFoundries breaks ground on 1st New York fab under US-Japan trade deal",
+   "pub": "Manufacturing Dive",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-11",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1352",
+   "url": "https://www.enr.com/articles/63939-globalfoundries-advances-new-york-chip-fab-with-initial-10b-japanese-investment",
+   "title": "GlobalFoundries Advances New York Chip Fab With Initial $10B Japanese Investment",
+   "pub": "Engineering News-Record",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "UNKNOWN",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "UNDATED",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1353",
+   "url": "https://electrek.co/2026/08/06/tesla-spacex-terafab-grimes-county-16-8-billion/",
+   "title": "Tesla, SpaceX confirm ‘Terafab’ chip fab site — $16.8B first phase",
+   "pub": "Electrek",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-08-06",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1354",
+   "url": "https://www.manufacturingdive.com/news/spacex-to-invest-16b-first-phase-terafab-project-grimes-county-texas/827422/",
+   "title": "SpaceX to invest $16.8B on first phase of Terafab project",
+   "pub": "Manufacturing Dive",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-08",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1355",
+   "url": "https://www.statesman.com/business/article/elon-musk-terafab-spacex-grimes-county-22375537.php",
+   "title": "Elon Musk, SpaceX confirm $16.8B Terafab facility in Texas",
+   "pub": "Austin American-Statesman",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-08",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1356",
+   "url": "https://www.trendforce.com/news/2026/10/22/news-intel-begins-equipment-installation-at-arizona-fab-62-targeting-2028-operations-ohio-one-advances/",
+   "title": "[News] Intel Begins Equipment Installation at Arizona Fab 62, Targeting 2028 Operations; Ohio One Advances",
+   "pub": "TrendForce",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-10-22",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1357",
+   "url": "https://www.techpowerup.com/354046/intel-fab-62-moves-to-next-phase-begins-equipment-installation",
+   "title": "Intel Fab 62 Moves to Next Phase, Begins Equipment Installation",
+   "pub": "TechPowerUp",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-10-22",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1358",
+   "url": "https://apps.digitimes.com/news/a20260703VL212.html?chid=10",
+   "title": "(title not captured) DIGITIMES on SJ Semiconductor's 3DIC project in Lingang",
+   "pub": "DIGITIMES",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-07-03",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1359",
+   "url": "https://www.techtimes.com/articles/320824/20260717/indias-first-chip-fab-opens-90nm-two-process-nodes-below-what-tata-promised.htm",
+   "title": "India's First Chip Fab Opens at 90nm, Two Process Nodes Below What Tata Promised",
+   "pub": "Tech Times",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-07-17",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1360",
+   "url": "https://www.thehansindia.com/technology/tech-news/tata-electronics-to-launch-indias-first-chip-plant-using-older-technology-1098515",
+   "title": "Tata Electronics to Launch India’s First Chip Plant Using Older Technology",
+   "pub": "The Hans India",
+   "type": "News report",
+   "tier": 2,
+   "date": "UNKNOWN",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "UNDATED",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1361",
+   "url": "https://thedeeptech.in/article/tata-s-jagiroad-chip-plant-in-assam-completes-its-first-clean-room-and-starts-pilot-production",
+   "title": "Tata's Jagiroad chip plant in Assam completes its first clean room and starts pilot production",
+   "pub": "The DeepTech",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-10",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1362",
+   "url": "https://autotechinsight.spglobal.com/news/5290943/tata-electronics-begins-pilot-production-at-assam-semiconductor-facility-in-india",
+   "title": "Tata Electronics begins pilot production at Assam semiconductor facility in India",
+   "pub": "S&P Global AutoTechInsight",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "UNKNOWN",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "UNDATED",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1363",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2281149",
+   "title": "(title not captured) PIB release on the CG Semi OSAT inauguration at Sanand",
+   "pub": "Press Information Bureau, Government of India",
+   "type": "Government release",
+   "tier": 1,
+   "date": "2026-07-04",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1364",
+   "url": "https://www.dqindia.com/semiconductors/cg-semi-commences-commercial-production-at-its-g1-osat-facility-in-sanand-gujarat-12136645",
+   "title": "CG Semi commences commercial production at its G1 OSAT facility in Sanand, Gujarat",
+   "pub": "Dataquest India",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-07",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1365",
+   "url": "https://thenextweb.com/news/india-cg-semi-chip-production-gujarat",
+   "title": "India’s CG Semi starts commercial chip production at $870M Gujarat plant",
+   "pub": "The Next Web",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-07",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1366",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247278",
+   "title": "(title not captured) PIB / Prime Minister's Office release on the Kaynes Semicon plant at Sanand",
+   "pub": "Prime Minister's Office (PIB)",
+   "type": "Government release",
+   "tier": 1,
+   "date": "2026-03-31",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1367",
+   "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-the-kaynes-semicon-plant-at-sanand-gujarat/",
+   "title": "PM inaugurates the Kaynes Semicon Plant at Sanand, Gujarat",
+   "pub": "Prime Minister's Office",
+   "type": "Government release",
+   "tier": 1,
+   "date": "2026-03-31",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1368",
+   "url": "https://www.outlookbusiness.com/deeptech/pm-modi-inaugurates-indias-second-semiconductor-plant-kaynes-semicon-begins-operations",
+   "title": "PM Modi Inaugurates India’s Second Semiconductor Plant, Kaynes Semicon Begins Operations",
+   "pub": "Outlook Business",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-03-31",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1369",
+   "url": "https://www.newsbytesapp.com/news/business/narendra-modi-launches-commercial-chip-production-at-mohali-and-gujarat/tldr",
+   "title": "Narendra Modi launches commercial chip production at Mohali and Gujarat",
+   "pub": "NewsBytes",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-09",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1370",
+   "url": "https://www.businesstoday.in/technology/story/semicon-india-2026-factories-funding-and-fresh-faces-indias-chip-dream-getting-real-556272-2026-09-17",
+   "title": "(title not captured) Business Today on SEMICON India 2026",
+   "pub": "Business Today",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-09-17",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1371",
+   "url": "https://deshgujarat.com/2026/09/17/suchi-semicon-begins-commercial-production-at-surat-facility-pm-modi-launches-it-virtually/",
+   "title": "Suchi Semicon begins commercial production at Surat facility; PM Modi launches it virtually",
+   "pub": "DeshGujarat",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-09-17",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1372",
+   "url": "https://technode.com/2025/10/28/tsmc-begins-construction-of-kumamoto-second-fab-with-13-9-billion-investment/",
+   "title": "TSMC begins construction of Kumamoto second fab with $13.9 billion investment",
+   "pub": "TechNode",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2025-10-28",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "AGING",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1373",
+   "url": "https://eetimes.itmedia.co.jp/ee/spv/2610/19/news041.html",
+   "title": "TSMC熊本第2工場の3nm生産計画、経産省が認定:28年末生産開始",
+   "pub": "EE Times Japan (ITmedia)",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-10-19",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1374",
+   "url": "https://focustaiwan.tw/business/202603310027",
+   "title": "(title not captured) Focus Taiwan on Taiwan's approval of 3 nm for Kumamoto",
+   "pub": "Focus Taiwan (CNA)",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-03-31",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1375",
+   "url": "https://focustaiwan.tw/business/202609150007",
+   "title": "(title not captured) Focus Taiwan on the ESMC Dresden topping-out",
+   "pub": "Focus Taiwan (CNA)",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-09-15",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1376",
+   "url": "https://en.sedaily.com/finance/2026/09/16/samsung-starts-trial-production-of-tesla-ai-chips-in-texas",
+   "title": "Samsung Starts Trial Production of Tesla AI Chips in Texas",
+   "pub": "Seoul Economic Daily",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-09-16",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1377",
+   "url": "https://electrek.co/2026/07/13/samsung-taylor-fab-tesla-ai5-chip-2nm/",
+   "title": "Samsung's Texas fab enters production for Tesla's AI5 chip on 2nm",
+   "pub": "Electrek",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-07-13",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1378",
+   "url": "https://www.cnbc.com/2026/10/21/intel-hits-construction-milestone-at-delayed-ohio-chip-fab-.html",
+   "title": "Intel hits construction milestone at Ohio chip fab that’s at least 5 years behind schedule",
+   "pub": "CNBC",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-10-21",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1379",
+   "url": "https://www.nasdaq.com/press-release/micron-completes-acquisition-psmcs-tongluo-p5-site-taiwan-2026-03-15",
+   "title": "Micron Completes Acquisition of PSMC’s Tongluo P5 Site in Taiwan",
+   "pub": "Micron (via Nasdaq)",
+   "type": "Press release (company)",
+   "tier": 1,
+   "date": "2026-03-15",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1380",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000044/mu-20261203.htm",
+   "title": "MICRON TECHNOLOGY INC - Form 10-Q - FY2026 (period ended 3 Dec 2026)",
+   "pub": "US SEC (Micron Technology filing)",
+   "type": "Regulatory filing",
+   "tier": 1,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1381",
+   "url": "https://www.datacenterdynamics.com/en/news/micron-acquires-powerchips-p5-taiwanese-fab-for-18bn-will-ramp-up-dram-output-at-site-by-2027/",
+   "title": "Micron acquires Powerchip’s P5 Taiwanese fab for $1.8bn, will ramp up DRAM output at site by 2027",
+   "pub": "DatacenterDynamics",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1382",
+   "url": "https://www.rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature",
+   "title": "Chips export package cleared for Trump's signature",
+   "pub": "Roll Call",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-12-21",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1383",
+   "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
+   "title": "Trump set to sign bill seeking AI chip curbs on China: What we know",
+   "pub": "Al Jazeera",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-12-25",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1384",
+   "url": "https://www.lexology.com/library/detail.aspx?g=a6ceaecc-14f2-4959-97a4-6dac08139635",
+   "title": "Congress passes legislation restricting China’s access to advanced AI chips, chipmaking equipment and computing capacity",
+   "pub": "Lexology",
+   "type": "Legal analysis",
+   "tier": 2,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1385",
+   "url": "https://research.europarl.europa.eu/EPRS_BRI(2026)797005",
+   "title": "Chips act 2.0: Boosting the EU semiconductor industry",
+   "pub": "European Parliamentary Research Service",
+   "type": "Government release",
+   "tier": 1,
+   "date": "2026",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1386",
+   "url": "https://www.globalpolicywatch.com/2026/11/eu-chips-act-2-0-proposal-from-security-of-supply-and-capacity-building-to-a-broader-strategy-for-technological-sovereignty/",
+   "title": "EU Chips Act 2.0 Proposal: From Security of Supply and Capacity Building to a Broader Strategy for Technological Sovereignty",
+   "pub": "Global Policy Watch (Covington)",
+   "type": "Legal analysis",
+   "tier": 2,
+   "date": "2026-11",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1387",
+   "url": "https://www.businessworld.in/article/india-opens-semicon-2-0-applications-msmes-account-for-half-of-ecms-units-632481",
+   "title": "India Opens Semicon 2.0 Applications, MSMEs Account For Half Of ECMS Units",
+   "pub": "BW Businessworld",
+   "type": "News report",
+   "tier": 2,
+   "date": "2026-11",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1388",
+   "url": "https://unboxdailyhq.com/shri-ashwini-vaishnaw-launches-semicon-2-0-to-boost-india-ecosystem/",
+   "title": "Semicon 2.0 Pillar 1 Design Window Opens In India",
+   "pub": "Unbox Daily",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1389",
+   "url": "https://indiantelevision.com/technology/meitys-2026-review-puts-ai-chips-and-digital-infrastructure-in-focus/",
+   "title": "MeitY's 2026 review puts AI, chips and digital infrastructure in focus",
+   "pub": "Indian Television Dot Com",
+   "type": "News report",
+   "tier": 3,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1390",
+   "url": "https://www.prnewswire.com/news-releases/global-semiconductor-equipment-billings-increased-45-year-over-year-in-q3-2026-semi-reports-302957191.html",
+   "title": "Global Semiconductor Equipment Billings Increased 45% Year-Over-Year in Q3 2026, SEMI Reports",
+   "pub": "SEMI (via PR Newswire)",
+   "type": "Press release (association)",
+   "tier": 1,
+   "date": "2026-12-03",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1391",
+   "url": "https://www.newswire.ca/news-releases/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-in-2028-semi-reports-837051459.html",
+   "title": "Global Semiconductor Equipment Sales Projected to Reach a Record of $279 Billion in 2028, SEMI Reports",
+   "pub": "SEMI (via Newswire.ca)",
+   "type": "Press release (association)",
+   "tier": 1,
+   "date": "2026-12-08",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21 (Dec 2026 refresh)",
+   "used": 1
+  },
+  {
+   "id": "S1392",
+   "url": "https://www.advantest.com/en/news/2026/20261208_02.html",
+   "title": "Advantest Introduces HA1210 Die-Level Prober for High-Volume Manufacturing",
+   "pub": "Advantest",
+   "type": "Press release (company)",
+   "tier": 1,
+   "date": "2026-12-08",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21",
+   "used": 1
+  },
+  {
+   "id": "S1393",
+   "url": "https://www.inelectronics.co.uk/advantest-introduces-die-testing-ahead-of-chiplet-assembly/",
+   "title": "Advantest introduces die testing ahead of chiplet assembly",
+   "pub": "IN Electronics",
+   "type": "Industry news",
+   "tier": 2,
+   "date": "2026-12",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21",
+   "used": 1
+  },
+  {
+   "id": "S1394",
+   "url": "https://www.advantest.com/en/news/2026/20261201.html",
+   "title": "Advantest Introduces MPVI128 Module to Expand Analog IC Test Coverage on the T2000 Platform",
+   "pub": "Advantest",
+   "type": "Press release (company)",
+   "tier": 1,
+   "date": "2026-12-01",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21",
+   "used": 1
+  },
+  {
+   "id": "S1395",
+   "url": "https://www.advantest.com/en/news/2026/20261208_03.html",
+   "title": "Advantest Showcases Latest Test Solutions at SEMICON Japan 2026",
+   "pub": "Advantest",
+   "type": "Press release (company)",
+   "tier": 1,
+   "date": "2026-12-08",
+   "acc": "SEARCH_INDEX",
+   "exc": "N/A",
+   "age": "CURRENT",
+   "note": "Imported batch-21",
+   "used": 1
+  }
+ ],
+ "fa": [
+  {
+   "partners": [],
+   "country": "United States",
+   "scheme": null,
+   "approval": null,
+   "invest": [],
+   "capacity": null,
+   "technology": "A14 (1.4 nm class), as described at the ceremony (per coverage)",
+   "wafer": "300 mm",
+   "products": "Leading-edge logic",
+   "jobs": null,
+   "conf": "MEDIUM",
+   "id": "F082",
+   "name": "TSMC Arizona fifth fab, Phoenix",
+   "type": "Fab (front-end, logic)",
+   "operator": "TSMC",
+   "link": [
+    "FAB-000001"
+   ],
+   "state": "Arizona",
+   "city": "Phoenix",
+   "lat": 33.75,
+   "lon": -112.13,
+   "history": [
+    {
+     "date": "2026-12-04",
+     "status": "FOUNDATION_LAID",
+     "src": "S1341;S1342;S1343"
+    }
+   ],
+   "src": "S1341;S1342;S1343",
+   "notes": "No fab-level cost, floor area or production date was given. The reported totals differ: TSMC's official Arizona figure is US$265 billion, while some reports add a further US$100 billion announced at the ceremony. Neither is recorded as this fab's investment."
+  },
+  {
+   "partners": [],
+   "country": "United States",
+   "scheme": null,
+   "approval": null,
+   "invest": [
+    {
+     "value": 22.6,
+     "currency": "USD",
+     "unit": "billion",
+     "label": "US$22.6 billion (per Focus Taiwan)",
+     "src": "S1344"
+    }
+   ],
+   "capacity": null,
+   "technology": "2 nm class",
+   "wafer": "300 mm",
+   "products": "Leading-edge logic",
+   "jobs": "More than 2,000 direct jobs planned (company statement per coverage)",
+   "conf": "MEDIUM",
+   "id": "F083",
+   "name": "TSMC Texas 2 nm fab, Brazos County",
+   "type": "Fab (front-end, logic)",
+   "operator": "TSMC",
+   "link": [
+    "FAB-000001"
+   ],
+   "state": "Texas",
+   "city": "Brazos County",
+   "lat": 30.66,
+   "lon": -96.3,
+   "history": [
+    {
+     "date": "2026-12-17",
+     "status": "ANNOUNCED",
+     "src": "S1344;S1345"
+    }
+   ],
+   "src": "S1344;S1345",
+   "notes": "TSMC has not given a groundbreaking or production date."
+  },
+  {
+   "partners": [],
+   "country": "United States",
+   "scheme": null,
+   "approval": null,
+   "invest": [],
+   "capacity": null,
+   "technology": "2 nm class (per coverage)",
+   "wafer": "300 mm",
+   "products": "Logic; HBM base dies planned at the Taylor site (per coverage)",
+   "jobs": null,
+   "conf": "MEDIUM",
+   "id": "F084",
+   "name": "Samsung Taylor Fab 2, Texas",
+   "type": "Fab (front-end, foundry)",
+   "operator": "Samsung Electronics",
+   "link": [
+    "FAB-000002"
+   ],
+   "state": "Texas",
+   "city": "Taylor",
+   "lat": 30.57,
+   "lon": -97.41,
+   "history": [
+    {
+     "date": "2026-12-16",
+     "status": "UNDER_CONSTRUCTION",
+     "src": "S1346;S1347"
+    }
+   ],
+   "src": "S1346;S1347",
+   "notes": "The date is when the status was reported, not when construction began. Production is targeted for 2030 (plan). Reports that customers have booked its output are unconfirmed and not recorded."
+  },
+  {
+   "partners": [],
+   "country": "United States",
+   "scheme": null,
+   "approval": null,
+   "invest": [
+    {
+     "value": 75,
+     "currency": "USD",
+     "unit": "billion",
+     "label": "About US$75 billion for three fabs, within a site plan of up to US$133 billion",
+     "src": "S1346;S1348"
+    }
+   ],
+   "capacity": null,
+   "technology": "2 nm class and below",
+   "wafer": "300 mm",
+   "products": "Logic; HBM base dies",
+   "jobs": null,
+   "conf": "MEDIUM",
+   "id": "F085",
+   "name": "Samsung Taylor fabs 3 to 5 (expansion plan), Texas",
+   "type": "Fab (front-end, foundry)",
+   "operator": "Samsung Electronics",
+   "link": [
+    "FAB-000002"
+   ],
+   "state": "Texas",
+   "city": "Taylor",
+   "lat": 30.57,
+   "lon": -97.41,
+   "history": [
+    {
+     "date": "2026-12-16",
+     "status": "ANNOUNCED",
+     "src": "S1346;S1348;S1347"
+    }
+   ],
+   "src": "S1346;S1348;S1347",
+   "notes": "The US$133 billion site figure is a ceiling, not a commitment. No construction or production dates were given."
+  },
+  {
+   "partners": [],
+   "country": "United States",
+   "scheme": "US–Japan strategic investment initiative; New York State incentives of US$570 million (per coverage)",
+   "approval": null,
+   "invest": [
+    {
+     "value": 10,
+     "currency": "USD",
+     "unit": "billion",
+     "label": "About US$10 billion initial Japanese investment for the first fab (up to US$21 billion for two)",
+     "src": "S1352;S1351"
+    }
+   ],
+   "capacity": "About 900,000 300 mm wafers a year when fully operational (per company release summary)",
+   "technology": null,
+   "wafer": "300 mm",
+   "products": "Foundry",
+   "jobs": "More than 1,000 manufacturing jobs across the two-fab plan (per coverage)",
+   "conf": "MEDIUM",
+   "id": "F086",
+   "name": "GlobalFoundries Malta fab under the US–Japan initiative, New York",
+   "type": "Fab (front-end, foundry)",
+   "operator": "GlobalFoundries",
+   "link": [
+    "FAB-000007"
+   ],
+   "state": "New York",
+   "city": "Malta",
+   "lat": 42.97,
+   "lon": -73.79,
+   "history": [
+    {
+     "date": "2026-10-14",
+     "status": "ANNOUNCED",
+     "src": "S1349"
+    },
+    {
+     "date": "2026-11-13",
+     "status": "FOUNDATION_LAID",
+     "src": "S1350;S1351"
+    }
+   ],
+   "src": "S1349;S1350;S1351;S1352",
+   "notes": "Production is expected in 2029 (plan). Japan provides the investment; GlobalFoundries manages construction and operates the fab. The earlier CHIPS Act expansion is FAC-000042."
+  },
+  {
+   "partners": [
+    "Intel (reported manufacturing partner, per coverage)"
+   ],
+   "country": "United States",
+   "scheme": null,
+   "approval": null,
+   "invest": [
+    {
+     "value": 16.8,
+     "currency": "USD",
+     "unit": "billion",
+     "label": "US$16.8 billion first phase",
+     "src": "S1353;S1354;S1355"
+    }
+   ],
+   "capacity": null,
+   "technology": null,
+   "wafer": null,
+   "products": null,
+   "jobs": "3,000 (first phase, per coverage)",
+   "conf": "LOW",
+   "id": "F087",
+   "name": "Terafab, Grimes County (SpaceX and Tesla), Texas",
+   "type": "Fab (front-end)",
+   "operator": "SpaceX and Tesla",
+   "link": [],
+   "state": "Texas",
+   "city": "Grimes County",
+   "lat": 30.54,
+   "lon": -95.99,
+   "history": [
+    {
+     "date": "2026-08-06",
+     "status": "ANNOUNCED",
+     "src": "S1353;S1354;S1355"
+    }
+   ],
+   "src": "S1353;S1354;S1355",
+   "notes": "Start-of-production targets in coverage conflict (2028 and 2030), so none is recorded. A separate research fab at Giga Texas is not this site."
+  },
+  {
+   "partners": [],
+   "country": "United States",
+   "scheme": null,
+   "approval": null,
+   "invest": [],
+   "capacity": null,
+   "technology": null,
+   "wafer": "300 mm",
+   "products": "Logic",
+   "jobs": null,
+   "conf": "MEDIUM",
+   "id": "F088",
+   "name": "Intel Fab 62, Ocotillo campus (Chandler, Arizona)",
+   "type": "Fab (front-end, logic)",
+   "operator": "Intel",
+   "link": [
+    "FAB-000003"
+   ],
+   "state": "Arizona",
+   "city": "Chandler",
+   "lat": 33.24,
+   "lon": -111.88,
+   "history": [
+    {
+     "date": "2026-10-21",
+     "status": "EQUIPMENT_INSTALLATION",
+     "src": "S1356;S1357"
+    }
+   ],
+   "src": "S1356;S1357",
+   "notes": "Operations are targeted for the end of 2028 (plan). Intel has not said which process the fab will run. The neighbouring Fab 52 is FAC-000051. TrendForce and other reports place the announcement on 21 or 22 October."
+  },
+  {
+   "partners": [],
+   "country": "China",
+   "scheme": null,
+   "approval": null,
+   "invest": [
+    {
+     "value": 1.47,
+     "currency": "USD",
+     "unit": "billion",
+     "label": "About US$1.47 billion (per DIGITIMES)",
+     "src": "S1358"
+    }
+   ],
+   "capacity": null,
+   "technology": "3DIC / multi-die integration",
+   "wafer": null,
+   "products": "Advanced packaging",
+   "jobs": null,
+   "conf": "LOW",
+   "id": "F089",
+   "name": "SJ Semiconductor 3DIC project, Lingang (Shanghai)",
+   "type": "Advanced packaging",
+   "operator": "SJ Semiconductor (SJSemi)",
+   "link": [],
+   "state": "Shanghai",
+   "city": "Lingang New Area",
+   "lat": 30.9,
+   "lon": 121.93,
+   "history": [
+    {
+     "date": "2026-07-03",
+     "status": "UNDER_CONSTRUCTION",
+     "src": "S1358"
+    }
+   ],
+   "src": "S1358",
+   "notes": "Rests on one trade report, dated by its report date."
+  }
+ ],
+ "fu": [
+  {
+   "id": "F001",
+   "history": [
+    {
+     "date": "2026-07-17",
+     "status": "SCHEDULE_CHANGE",
+     "src": "S1359;S1360"
+    }
+   ],
+   "src": "S1359;S1360",
+   "note": "Coverage says the fab will open at 90 nm, with commercial operations now expected in mid-2028. 28 nm remains planned without a date. No reviewed source confirms a first wafer."
+  },
+  {
+   "id": "F002",
+   "history": [
+    {
+     "date": "2026-10-03",
+     "status": "PILOT_PRODUCTION",
+     "src": "S1361;S1362"
+    }
+   ],
+   "src": "S1361;S1362",
+   "note": "Pilot production and the first clean room were announced by Assam's Chief Minister. Commercial production was expected around December 2026 or January 2027 and is not confirmed."
+  },
+  {
+   "id": "F003",
+   "history": [
+    {
+     "date": "2026-07-04",
+     "status": "PRODUCTION",
+     "src": "S1363;S1364;S1365"
+    }
+   ],
+   "src": "S1363;S1364;S1365",
+   "note": "The G1 line started commercial production. Reports of its annual capacity differ (200, 300 and 500 million units). G2 was still being built."
+  },
+  {
+   "id": "F005",
+   "history": [
+    {
+     "date": "2026-03-31",
+     "status": "PRODUCTION",
+     "src": "S1366;S1367;S1368"
+    }
+   ],
+   "src": "S1366;S1367;S1368",
+   "note": "Inaugurated by the Prime Minister. First products are intelligent power modules (per coverage)."
+  },
+  {
+   "id": "F009",
+   "history": [
+    {
+     "date": "2026-09-17",
+     "status": "PRODUCTION",
+     "src": "S1369;S1370"
+    }
+   ],
+   "src": "S1369;S1370",
+   "note": "Commercial production was launched during SEMICON India 2026."
+  },
+  {
+   "id": "F012",
+   "history": [
+    {
+     "date": "2026-09-17",
+     "status": "PRODUCTION",
+     "src": "S1371;S1369"
+    }
+   ],
+   "src": "S1371;S1369",
+   "note": "Commercial production was launched during SEMICON India 2026. First-day volume was not disclosed."
+  },
+  {
+   "id": "F016",
+   "set": {
+    "technology": "3 nm class (plan revised in 2026 from 6/7 nm)",
+    "capacity": "6,000 wafers per month planned (300 mm equivalent, per EE Times Japan)",
+    "conf": "MEDIUM"
+   },
+   "history": [
+    {
+     "date": "2025-10-28",
+     "status": "UNDER_CONSTRUCTION",
+     "src": "S1372"
+    },
+    {
+     "date": "2026-10-16",
+     "status": "SCHEDULE_CHANGE",
+     "src": "S1373"
+    }
+   ],
+   "src": "S1372;S1373;S1374",
+   "note": "Taiwan approved the 3 nm process on 31 March 2026, and Japan's METI certified the revised plan on 16 October 2026, with first production by December 2028. Reported investment ranges from US$10.8 billion to US$17 billion, so no figure is recorded."
+  },
+  {
+   "id": "F017",
+   "history": [
+    {
+     "date": "2026-09-14",
+     "status": "UNDER_CONSTRUCTION",
+     "src": "S1375"
+    }
+   ],
+   "src": "S1375",
+   "note": "Topping-out ceremony at the fab. No source reviewed reports equipment move-in."
+  },
+  {
+   "id": "F019",
+   "history": [
+    {
+     "date": "2026-09-15",
+     "status": "PILOT_PRODUCTION",
+     "src": "S1376;S1377"
+    }
+   ],
+   "src": "S1376;S1377;S1346",
+   "note": "Trial production of a 2 nm chip for Tesla was reported in September 2026. Some outlets called it mass production, but Samsung targets that for 2027. The site plan has since grown to five fabs (FAC-000084, FAC-000085)."
+  },
+  {
+   "id": "F020",
+   "history": [
+    {
+     "date": "2026-10-21",
+     "status": "UNDER_CONSTRUCTION",
+     "src": "S1378"
+    }
+   ],
+   "src": "S1378",
+   "note": "The first major structural truss was installed. Operations are targeted for 2030 or 2031."
+  },
+  {
+   "id": "F042",
+   "src": "S1350",
+   "note": "A separate new fab at Malta, funded under the US–Japan initiative, broke ground on 13 November 2026 (FAC-000086)."
+  },
+  {
+   "id": "F074",
+   "set": {
+    "name": "Micron Tongluo fab (formerly PSMC P5), Miaoli",
+    "type": "Fab (front-end, being converted to DRAM)",
+    "operator": "Micron Technology (bought from PSMC in March 2026)",
+    "link": [
+     "FAB-000004"
+    ],
+    "products": "DRAM planned; foundry under PSMC",
+    "notes": "The two project investment figures cover different scopes (total plan vs spent at opening), both under PSMC."
+   },
+   "history": [
+    {
+     "date": "2026-03-15",
+     "status": "OWNERSHIP_CHANGE",
+     "src": "S1379;S1380"
+    }
+   ],
+   "src": "S1379;S1380;S1381",
+   "note": "Micron closed its US$1.8 billion purchase of the site. Its filing expects first shipments from the existing fab in mid-2027; coverage also cites fiscal 2028 for meaningful volume. A second cleanroom is being built. The pilot-production stage dates from PSMC's ownership."
+  }
+ ],
+ "pg": [
+  {
+   "id": "PG31",
+   "name": "US–Japan strategic investment initiative (semiconductor fabs)",
+   "country": "United States",
+   "jurisdiction": "United States and Japan",
+   "type": "STATE_FUND",
+   "announced": "2026-10-14",
+   "status": "ANNOUNCED",
+   "facts": [
+    {
+     "label": "Scope",
+     "value": "Up to US$21 billion for two 300 mm fabs at Malta, New York, operated by GlobalFoundries",
+     "src": "S1349;S1351"
+    },
+    {
+     "label": "First tranche",
+     "value": "About US$10 billion of Japanese investment for the first fab, which broke ground on 13 Nov 2026",
+     "src": "S1350;S1352"
+    }
+   ],
+   "match": "US–Japan strategic investment initiative"
+  },
+  {
+   "id": "PG32",
+   "name": "US Export Controls Modernization Act of 2026 (includes the MATCH Act)",
+   "country": "United States",
+   "jurisdiction": "United States",
+   "type": "EXPORT_CONTROL",
+   "announced": "2026-12-21",
+   "status": "PASSED_AWAITING_SIGNATURE",
+   "facts": [
+    {
+     "label": "Status",
+     "value": "Cleared Congress on 21 Dec 2026. The President said on 24 Dec that he would sign; no signing was found as of 26 Dec 2026",
+     "src": "S1382;S1383"
+    },
+    {
+     "label": "Equipment rule",
+     "value": "Licences with a presumption of denial for designated chokepoint chipmaking equipment, generally to be implemented within 150 days of enactment (per legal analysis)",
+     "src": "S1384"
+    },
+    {
+     "label": "Exemption",
+     "value": "Existing fabs owned and run by companies headquartered outside countries of concern are exempt from the country-level controls (per legal analysis)",
+     "src": "S1384"
+    }
+   ],
+   "match": "Export Controls Modernization Act"
+  },
+  {
+   "id": "PG33",
+   "name": "EU Chips Act 2.0 (proposal)",
+   "country": "European Union",
+   "jurisdiction": "European Union",
+   "type": "INCENTIVE",
+   "announced": "2026-06-03",
+   "status": "PROPOSED",
+   "facts": [
+    {
+     "label": "Proposal",
+     "value": "COM(2026) 504, adopted by the Commission on 3 June 2026. It would repeal and replace the 2023 Chips Act",
+     "src": "S1385;S1386"
+    },
+    {
+     "label": "Changes",
+     "value": "Keeps the three pillars, adds demand-side measures, faster permits for strategic projects and a European Semiconductor Region of Excellence label",
+     "src": "S1386"
+    },
+    {
+     "label": "Status",
+     "value": "First reading in Parliament and Council; not yet law",
+     "src": "S1385"
+    }
+   ],
+   "match": "EU Chips Act 2\\.0"
+  }
+ ],
+ "pu": [
+  {
+   "id": "PG02",
+   "facts": [
+    {
+     "label": "Applications",
+     "value": "Opened 6 Nov 2026 for machines and materials, additional fabs, and assembly and test",
+     "src": "S1387"
+    },
+    {
+     "label": "Design window",
+     "value": "Reported open from 18 Dec 2026 (one report; not confirmed against an official release)",
+     "src": "S1388"
+    }
+   ]
+  },
+  {
+   "id": "PG01",
+   "facts": [
+    {
+     "label": "Progress",
+     "value": "12 projects approved in six states, with commitments above ₹1.64 lakh crore (per MeitY's 2026 review coverage). Five units had started commercial production by October 2026",
+     "src": "S1389"
+    }
+   ]
+  }
+ ],
+ "mk": [
+  {
+   "metric": "Quarterly equipment billings",
+   "region_or_segment": "World",
+   "period": "2026 Q3",
+   "value_usd_b": 48.84,
+   "change": "+45% YoY",
+   "source_id": "S1390"
+  },
+  {
+   "metric": "Quarterly equipment billings",
+   "region_or_segment": "South Korea",
+   "period": "2026 Q3",
+   "value_usd_b": 9.92,
+   "change": "+96% YoY",
+   "source_id": "S1390"
+  },
+  {
+   "metric": "Equipment sales forecast",
+   "region_or_segment": "World",
+   "period": "2026",
+   "value_usd_b": 182,
+   "change": "+35.1%",
+   "source_id": "S1391"
+  },
+  {
+   "metric": "Equipment sales forecast",
+   "region_or_segment": "World",
+   "period": "2027",
+   "value_usd_b": 240,
+   "change": "N/A",
+   "source_id": "S1391"
+  },
+  {
+   "metric": "Equipment sales forecast",
+   "region_or_segment": "World",
+   "period": "2028",
+   "value_usd_b": 279,
+   "change": "N/A",
+   "source_id": "S1391"
+  }
+ ]
+}

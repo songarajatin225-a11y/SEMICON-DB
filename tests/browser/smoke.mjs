@@ -28,7 +28,7 @@ for (const r of routes) {
   await page.goto(base + r); await page.waitForSelector("main h1, main .empty, main .callout", { timeout: 15000 }).catch(() => errs.push("no heading rendered"));
   await page.waitForTimeout(120);
   const crash = await page.$$eval("main .callout.crit", els => els.some(e => /could not be rendered/.test(e.textContent)));
-  const conflict = await page.$$eval("main .callout", els => els.some(e => /Conflicting source data/.test(e.textContent)));
+  const conflict = await page.$$eval("main .callout", els => els.some(e => /Sources disagree/.test(e.textContent)));
   const title = await page.title();
   if (crash) errs.push("view could not be rendered");
   if (errs.length) failed++; if (conflict) conflicts++;

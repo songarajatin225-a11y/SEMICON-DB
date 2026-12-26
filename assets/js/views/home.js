@@ -1,6 +1,7 @@
 // Command centre: the whole database at a glance, every number clickable.
 import { DB, hrefOf } from "../core/store.js";
 import { esc, fmt, countBy, sortedEntries, plural } from "../core/util.js";
+import { waferNav, mountWaferNav } from "../ui/wafer-nav.js";
 import { EXAMPLES } from "../core/search.js";
 import { kpi, bars, stackBar, PALETTE, badge, link } from "../ui/components.js";
 import { href } from "../core/router.js";
@@ -29,19 +30,31 @@ export function home() {
   const conf = countBy(C, c => c.confidence.level);
   const recent = [...C, ...M].filter(r => r.dates?.latest_source_date).sort((a, b) => b.dates.latest_source_date.localeCompare(a.dates.latest_source_date)).slice(0, 8);
   const mk = DB.intel.market.filter(m => m.metric === "Equipment billings" && m.region_or_segment !== "World"), world = DB.intel.market.find(m => m.region_or_segment === "World");
+  const later = DB.intel.market.filter(m => /^(Quarterly equipment billings|Equipment sales forecast)$/.test(m.metric));
   // segments are categorical (identity, not rank): fixed slots from the validated categorical palette
   const segColors = { "Front-End": "var(--c1)", "Back-End": "var(--c2)", "Test": "var(--c3)", "Advanced Packaging": "var(--c4)", "Display": "var(--c5)", "Automation & Facilities": "var(--c6)", "Wafer Manufacturing": "var(--c7)", Other: "var(--s4)" };
   const F = DB.facilities || [], P = DB.intel.programs || [];
   const milestones = F.flatMap(f => f.status_history.map(h => ({ f, h }))).sort((a, b) => b.h.date.localeCompare(a.h.date) || a.f.name.localeCompare(b.f.name)).slice(0, 9);
   const group = (title, note, items) => `<section class="statgroup" aria-label="${esc(title)}"><header><h2>${esc(title)}</h2><span>${note}</span></header><div class="kpis">${items.join("")}</div></section>`;
   const html = `
-  <section class="hero">
-    <div class="eyebrow">Command centre</div>
-    <h1 class="pt">Global Semiconductor Equipment Intelligence Graph</h1>
-    <p class="lede">A relationship-driven database linking equipment companies, product families and models to processes, technologies, materials, subsystems, components, fabs, OSATs, facilities and geography — with the source and verification state behind every fact. Evidence as of ${esc(DB.meta.evidence_as_of)}.</p>
-    <button class="gsearch" data-action="palette" aria-label="Open search"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Try “200 mm SiC laser dicing equipment” or “hybrid bonding suppliers”</span><kbd>Ctrl K</kbd></button>
-    <div class="tags">${EXAMPLES.map(q => `<a class="tag" href="${href("/search", { q })}">${esc(q)}</a>`).join("")}</div>
-  </section>
+  <section class="hx"><div class="hx-top"><h1 class="pt">Find the machine behind any step</h1>
+    <button class="gsearch" data-action="palette" aria-label="Open search"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Search a company, tool, process or site</span><kbd>Ctrl K</kbd></button>
+    <div class="tags">${EXAMPLES.slice(0, 3).map(q => `<a class="tag" href="${href("/search", { q })}">${esc(q)}</a>`).join("")}</div></div>
+    ${waferNav()}</section>
+  <nav class="tiles" aria-label="Browse the database">${[[C.length, "Companies", "#/companies"], [M.length, "Products and models", "#/products"], [F.length, "Sites", "#/facilities"], [DB.processes.length, "Processes", "#/processes"], [indiaCos.length, "India ecosystem", "#/india"], [P.length, "Policy programmes", "#/intelligence/policy"]].map(([v, l, h]) => `<a href="${h}"><b>${fmt(v)}</b><span>${l}</span></a>`).join("")}</nav>
+
+  <div class="grid g2 sec">
+    <div class="panel"><div class="row sp"><div><div class="eyebrow">Facilities</div><h2>Site pipeline by latest captured status</h2></div><a class="btn sm" href="#/facilities">All facilities</a></div>
+      ${pipelineBars(F)}<p class="note">Each bar counts facilities whose latest dated, sourced milestone falls in that stage; select a bar for the list. Progress is never assumed from an older milestone.</p></div>
+    <div class="panel"><div class="row sp"><div><div class="eyebrow">Latest</div><h2>Most recent facility milestones</h2></div><a class="btn sm" href="#/intelligence/changes">What changed</a></div>
+      <ol class="mlist">${milestones.map(({ f, h }) => `<li><span class="d">${esc(h.date)}</span><a href="${hrefOf(f.id)}" title="${esc(f.name)}">${esc(f.name)}</a><span class="pill">${esc(STATUS_LABEL[h.status] || h.status)}</span></li>`).join("")}</ol></div>
+  </div>
+
+  <div class="panel sec"><div class="eyebrow">Market context</div><h2>2025 equipment billings by region</h2>
+    ${bars(mk.map(r => ({ l: r.region_or_segment, v: r.value_usd_b, lab: `$${r.value_usd_b.toFixed(1)} B <span class="muted">${esc(r.change)}</span>`, tip: `${r.region_or_segment}: $${r.value_usd_b} B, ${r.change} vs 2024` })), { lw: 110 })}
+    <p class="note">World total $${world.value_usd_b} B (${esc(world.change)}). Source: <button class="srcbtn" data-sources="${world.source_id}">↗ SEMI (${esc(world.source_id)})</button></p>
+    ${later.length ? `<h3 style="margin-top:14px">Latest from SEMI</h3><table class="spec"><tbody>${later.map(m => `<tr><th>${esc(m.metric)}<span class="sub">${esc(m.region_or_segment)} · ${esc(m.period)}</span></th><td>$${m.value_usd_b} B${m.change !== "N/A" ? ` <span class="muted">${esc(m.change)}</span>` : ""} <button class="srcbtn" data-sources="${m.source_id}">↗ source</button></td></tr>`).join("")}</tbody></table><p class="note">Forecast rows are SEMI's projections, not results.</p>` : ""}</div>
+  <details class="more sec"><summary>Coverage, evidence and data health<span>${fmt(DB.sources.length)} sources · ${DB.quality.conflicts.length} open conflicts</span></summary>
   <div class="statgroups">
     ${group("Equipment database", `${fmt(C.length)} companies · ${cv.get("VERIFIED") || 0} verified`, [
       kpi({ v: C.length, l: "Companies", s: "equipment & supply chain", href: "#/companies" }),
@@ -66,13 +79,6 @@ export function home() {
       kpi({ v: DB.relationships.length, l: "Relationships", s: `${relBasis.get("source") || 0} source-backed`, href: "#/quality?tab=relationships" }),
       kpi({ v: needs.length, l: "Need verification", s: `${DB.quality.conflicts.length} conflicts`, href: "#/quality" }),
       kpi({ v: C.filter(c => c.batch && c.batch !== "Batch 1").length + M.filter(m => m.batch && m.batch !== "Batch 1").length, l: "Records added since Batch 1", s: `latest ${esc(DB.meta.evidence_as_of)}`, href: "#/intelligence/changes" })])}
-  </div>
-
-  <div class="grid g2 sec">
-    <div class="panel"><div class="row sp"><div><div class="eyebrow">Facilities</div><h2>Site pipeline by latest captured status</h2></div><a class="btn sm" href="#/facilities">All facilities</a></div>
-      ${pipelineBars(F)}<p class="note">Each bar counts facilities whose latest dated, sourced milestone falls in that stage; select a bar for the list. Progress is never assumed from an older milestone.</p></div>
-    <div class="panel"><div class="row sp"><div><div class="eyebrow">Latest</div><h2>Most recent facility milestones</h2></div><a class="btn sm" href="#/intelligence/changes">What changed</a></div>
-      <ol class="mlist">${milestones.map(({ f, h }) => `<li><span class="d">${esc(h.date)}</span><a href="${hrefOf(f.id)}" title="${esc(f.name)}">${esc(f.name)}</a><span class="pill">${esc(STATUS_LABEL[h.status] || h.status)}</span></li>`).join("")}</ol></div>
   </div>
 
   <div class="panel sec"><div class="row sp"><div><div class="eyebrow">Process chain</div><h2>Wafer start to final test — models mapped per process</h2></div><a class="btn sm" href="#/processes">Open process explorer</a></div>${flowNodes()}
@@ -108,8 +114,6 @@ export function home() {
       <p class="note"><a href="#/quality">All ${needs.length} records in the Data Quality centre →</a></p></div>
   </div>
 
-  <div class="panel sec"><div class="eyebrow">Market context</div><h2>2025 equipment billings by region</h2>
-    ${bars(mk.map(r => ({ l: r.region_or_segment, v: r.value_usd_b, lab: `$${r.value_usd_b.toFixed(1)} B <span class="muted">${esc(r.change)}</span>`, tip: `${r.region_or_segment}: $${r.value_usd_b} B, ${r.change} vs 2024` })), { lw: 110 })}
-    <p class="note">World total $${world.value_usd_b} B (${esc(world.change)}). Source: <button class="srcbtn" data-sources="${world.source_id}">↗ SEMI (${esc(world.source_id)})</button></p></div>`;
-  return { title: "Command centre", html };
+  </details>`;
+  return { title: "Home", html, after: mountWaferNav };
 }

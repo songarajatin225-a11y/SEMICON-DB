@@ -798,3 +798,22 @@ The bundle is 411 KB gzipped.
 - Smoke test: 151 / 151 routes.
 - Motion: 24 / 24.
 - Passcode screen: 17 / 17 with the passcode supplied by environment variable.
+
+## Landing page and Batch 21 (26 Dec 2026)
+
+- **Landing page:** an original design in the motion-heavy landing-page genre the user pointed to (motionsites.ai). That site could not be opened from the build environment, so nothing was copied from it.
+- **Updates to 12 existing sites:** new milestones for Jagiroad, CG Semi, Kaynes, CDIL, Suchi, ESMC, JASM fab 2, Samsung Taylor and Intel Ohio; a later schedule for Dholera; Micron's purchase of the Tongluo fab; a pointer from GlobalFoundries Malta to its new fab.
+- **8 new sites:** TSMC Arizona fab 5, TSMC Texas, Samsung Taylor fab 2, Samsung Taylor fabs 3 to 5, GlobalFoundries Malta (US–Japan initiative), Terafab, Intel Fab 62, SJ Semiconductor Lingang.
+- **3 new programmes:** US–Japan investment initiative, US Export Controls Modernization Act (passed, not found signed as of 26 Dec), EU Chips Act 2.0 proposal. Two Indian programmes gained new facts.
+- **Market:** SEMI Q3 2026 billings and the December 2026 forecast, shown on the home page.
+- **4 models:** Advantest HA1210, MPVI128, M5241 and T5801.
+- **Counts:** 89 facilities in 21 countries, 33 programmes, 445 families, 624 models, 1,397 sources, 6,732 relationships, 4,236 claims, 12 conflicts.
+
+## One product: landing page and platform (26 Dec 2026)
+
+- **Shared design:** the platform now uses the landing page's typeface, palette, radii and buttons, in light and dark. Text is larger and most uppercase labels are gone.
+- **Flow:** the passcode card opens over the landing page, landing cards link into matching pages, and Lock returns to the landing page.
+- **Home:** the landing wafer became a process navigator. Six browse tiles replace the wall of statistics, which moved into an expandable section.
+- **Facilities:** a stage strip that filters the list, a country menu instead of a row of buttons, and a progress track on each site. Stages without a dated source are shown as such.
+- **Lists and records:** exports and secondary record actions moved into menus; duplicate counts and titles removed; conflict notices are calmer.
+- **Fixed:** sideways scrolling on the facilities page (desktop) and companies page (phone).

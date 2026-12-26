@@ -13,20 +13,20 @@ Built for TEAL's Laser & Photonics team. Evidence: Batch 1 (29 Sep 2026, pages r
 | Entity | Records | Notes |
 |---|---:|---|
 | Companies | 355 | 143 verified · OEMs separated from subsystem / component / materials / service suppliers · 6 added in Batch 2 · 68 small companies and startups in Batch 3 · 25 via keyword search in Batch 4 · 15 in Batch 5 · 11 in Batch 6 · 7 in Batch 7 · 8 in Batch 8 · 19 in Batch 9 · 10 in Batch 10 (18 startups in total) |
-| Product families → models | 442 → 620 | Company → Product family → Model; 375+ with a model number · 144 added in Batch 2 · 123 in Batch 3 · 33 in Batch 4 · 26 in Batch 5 · 26 in Batch 6 · 18 in Batch 8 · 7 in Batch 9 · 37 in Batch 10 · 10 in Batch 15 (AMEC, Nova, FormFactor, Kingsemi, Eugene Technology) · 10 in Batch 16 (Lam Akara and ALTUS Halo, Applied PROVision 10, Teradyne Magnum 7H, Advantest, ASM, NAURA, TEL) · 7 in Batch 17 (Hanmi, ASMPT and Kulicke & Soffa bonders) · 7 in Batch 18 (Park Systems, HPSP, Beneq, Oxford Instruments, Thermo Fisher, KCTech) · 8 in Batch 19 (MPI probe systems, SCIL AutoSCIL 200, ATLANT 3D NANOFABRICATOR PRO, Semilab metrology) · 10 in Batch 20 (AJA, Dynatex, Loadpoint, Tazmo, Dr. Eberl MBE-Komponenten, Semicore) |
+| Product families → models | 445 → 624 | Company → Product family → Model; 375+ with a model number · 144 added in Batch 2 · 123 in Batch 3 · 33 in Batch 4 · 26 in Batch 5 · 26 in Batch 6 · 18 in Batch 8 · 7 in Batch 9 · 37 in Batch 10 · 10 in Batch 15 (AMEC, Nova, FormFactor, Kingsemi, Eugene Technology) · 10 in Batch 16 (Lam Akara and ALTUS Halo, Applied PROVision 10, Teradyne Magnum 7H, Advantest, ASM, NAURA, TEL) · 7 in Batch 17 (Hanmi, ASMPT and Kulicke & Soffa bonders) · 7 in Batch 18 (Park Systems, HPSP, Beneq, Oxford Instruments, Thermo Fisher, KCTech) · 8 in Batch 19 (MPI probe systems, SCIL AutoSCIL 200, ATLANT 3D NANOFABRICATOR PRO, Semilab metrology) · 10 in Batch 20 (AJA, Dynatex, Loadpoint, Tazmo, Dr. Eberl MBE-Komponenten, Semicore) |
 | Equipment categories | 246 (in 12 groups) | Batch-1 taxonomy (A–J) + 2.0 extensions: K wafer manufacturing, L subfab & facilities |
 | Processes | 61 | Wafer manufacturing → front-end → test → back-end → advanced packaging → display → subfab |
 | Technologies · materials · applications | 83 · 47 · 20 | Including the 25 laser process/source types |
 | Subsystems · component classes | 16 · 61 | Supplier links from the Batch-1 supplier register |
 | Fabs · OSAT/ATMP · countries | 22 · 9 · 38 | Named sites and documented equipment suppliers |
-| Facilities (site level) | 81 | India's ISM-approved units, one Indian equipment plant and 68 major sites in the US, Costa Rica, Japan, Germany, Austria, France, the United Kingdom, Poland, Italy, Ireland, Israel, the Czech Republic, South Korea, Taiwan, China, Singapore, Malaysia, Vietnam, Thailand and the Philippines (including the cancelled Intel Magdeburg, Intel Miękinia and onsemi Rožnov projects and the paused Intel Kiryat Gat expansion and Wolfspeed Ensdorf fab), with dated status history and a controlled status class, investment as reported, capacity, technology and sources (Batches 11–20) |
-| Relationships | 6,686 | Each labelled source-backed, derived, editorial reference or analyst · 74 customer links (13 added in Batch 3) |
-| Sources | 1,342 |
-| Claims (lazy-loaded) | 4,165 | Claim-level provenance: value → evidence type (directly stated / specified / calculated / inferred / unverified) → source → date → confidence | Tiered, dated, access mode recorded (read directly vs title via web search) |
+| Facilities (site level) | 89 | India's ISM-approved units, one Indian equipment plant and 76 major sites in the US, Costa Rica, Japan, Germany, Austria, France, the United Kingdom, Poland, Italy, Ireland, Israel, the Czech Republic, South Korea, Taiwan, China, Singapore, Malaysia, Vietnam, Thailand and the Philippines (including the cancelled Intel Magdeburg, Intel Miękinia and onsemi Rožnov projects and the paused Intel Kiryat Gat expansion and Wolfspeed Ensdorf fab), with dated status history and a controlled status class, investment as reported, capacity, technology and sources (Batches 11–20) |
+| Relationships | 6,732 | Each labelled source-backed, derived, editorial reference or analyst · 74 customer links (13 added in Batch 3) |
+| Sources | 1,397 |
+| Claims (lazy-loaded) | 4,236 | Claim-level provenance: value → evidence type (directly stated / specified / calculated / inferred / unverified) → source → date → confidence | Tiered, dated, access mode recorded (read directly vs title via web search) |
 
 ## Features
 
-- **Command centre** with KPI cards, process-chain coverage, front-end/back-end/test split, regional and India distribution, evidence and source-tier breakdowns, review queue.
+- **Home** with an interactive wafer: pick a process step to see its leading makers and models. Search, browse tiles, site pipeline, latest milestones and market data follow; coverage and evidence breakdowns sit in one expandable section.
 - **Global search / command palette** (⌘K / Ctrl K, or `/`): fuzzy and typo-tolerant, synonyms (CVD ↔ chemical vapour deposition …), natural-language constraints (“200 mm SiC laser dicing equipment”, “laser dicing suppliers in Japan”, “equipment companies with India presence”). Records that don't publish a constrained value are shown as *partial* matches, never silently included or dropped. Recent and saved searches.
 - **Faceted explorers** for companies, products/models, suppliers and sources: multi-select, searchable, removable chips, bookmarkable URL state, table / grid / list views (remembered), column presets (Basic, Technical, Commercial, Supply chain, Source), show/hide columns, sorting, pagination, CSV/JSON export, copy table.
 - **Detail pages** for every entity with tabs, breadcrumbs, quick actions (save, compare, copy link, copy record JSON, print, relationship graph), sources next to the claims, conflict banners and record history.
@@ -128,7 +128,7 @@ Result: categories with no documented supplier fell from 91 to 70. Of those, 45 
 
 The site opens with a passcode screen, and the app and its data load only after the passcode is entered.
 - **What is stored:** the passcode is not in this repository. `assets/js/gate.js` holds only a salted PBKDF2-SHA256 verifier (600,000 iterations), checked in the browser with WebCrypto.
-- **How long it lasts:** an unlock is remembered on the device until **Lock** in the header is used.
+- **How long it lasts:** an unlock is remembered on the device until **Lock** in the header is used. Lock returns to the landing page.
 - **Legacy edition:** the legacy edition uses the same screen.
 - **Limits:** this is a client-side gate for a static GitHub Pages site. It keeps casual visitors out, but it is **not access control**, because the data files remain reachable at their public URLs. Anything confidential needs server-side protection.
 - **Changing the passcode:** generate a new salt and verifier, for example with Node's `crypto.pbkdf2Sync(code, salt, 600000, 32, "sha256")`, and replace `SALT` and `HASH` in `assets/js/gate.js`. Everyone then has to enter the new passcode.
@@ -137,6 +137,7 @@ The site opens with a passcode screen, and the app and its data load only after 
 ## Visual refresh (22 Nov 2026)
 
 - **Look and feel:** system UI typography, softer surfaces and a translucent header, plus refreshed light and dark tokens.
+- **Landing page:** the bare site address opens a public page with a scroll-driven wafer (WebGL, no libraries), then opens the passcode card on top of it. It loads only the aggregate counts in `data/landing.json`. Record links (`#/…`) go straight to the record when unlocked; when locked, the passcode card opens over the landing page and then leads to that record.
 - **Home page:** a new hero card, grouped stat cards, a facility status pipeline and the latest facility milestones.
 - **Charts:** validated colour palettes, one ordinal teal ramp for ordered states and one categorical palette for segments.
 - **Facilities:** a new `?status=` filter.
@@ -149,7 +150,7 @@ Details: [QA_REPORT.md](QA_REPORT.md).
 - **Data-quality score and research status:** separate from confidence and completeness.
 - **Facilities in four countries:** India plus 7 major fabs in the US, Japan and Germany. Statuses use the controlled vocabulary; India gets a state tile map.
 - **"What can replace this?":** model pages classify alternatives as direct substitute, partial substitute, development-stage or different technology.
-- **Policy and programmes** (`#/intelligence/policy`): 30 programmes: the US CHIPS Act and §48D credit, France's electronics strategy under France 2030, Canada's Semiconductor Challenge Callout, Japan's law for state investment in Rapidus, Saudi Arabia's National Semiconductor Hub, Spain's PERTE Chip, the Philippines' CREATE MORE Act, the EU Chips Act, the UK National Semiconductor Strategy, Korea's Semiconductor Special Act, the EU IPCEI on microelectronics, the Dutch Project Beethoven, US export controls, Japan, Korea, India, Taiwan's Article 10-2 tax credit, China's Big Fund III, Singapore's RIE2030 semiconductor flagship, Malaysia's National Semiconductor Strategy, Vietnam's and Thailand's national strategies, Texas and New York state programmes, and the Gujarat, Odisha, Uttar Pradesh and Tamil Nadu state policies, with sources and linked facilities.
+- **Policy and programmes** (`#/intelligence/policy`): 33 programmes: the US CHIPS Act and §48D credit, France's electronics strategy under France 2030, Canada's Semiconductor Challenge Callout, Japan's law for state investment in Rapidus, Saudi Arabia's National Semiconductor Hub, Spain's PERTE Chip, the Philippines' CREATE MORE Act, the EU Chips Act, the UK National Semiconductor Strategy, Korea's Semiconductor Special Act, the EU IPCEI on microelectronics, the Dutch Project Beethoven, US export controls, Japan, Korea, India, Taiwan's Article 10-2 tax credit, China's Big Fund III, Singapore's RIE2030 semiconductor flagship, Malaysia's National Semiconductor Strategy, Vietnam's and Thailand's national strategies, Texas and New York state programmes, and the Gujarat, Odisha, Uttar Pradesh and Tamil Nadu state policies, with sources and linked facilities.
 - **Graph filters:** relationship-type and source-backed-only filters, plus a graph JSON export.
 - **`npm test`:** validation plus 54 headless tests, including a gold-standard search benchmark (`tests/search-benchmark.json`).
 

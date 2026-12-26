@@ -94,7 +94,7 @@ function list({ params }) {
     <button class="btn filters-toggle" data-facets-toggle>Filters${Object.values(state).flat().length ? ` (${Object.values(state).flat().length})` : ""}</button>
     <div class="seg" role="group" aria-label="View mode">${["table", "grid", "list"].map(m => `<button data-viewmode="${m}" data-scope="companies" aria-pressed="${mode === m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}</div>
     <a class="btn" href="#/compare/companies">Compare (${cmpN})</a><button class="btn" data-savefilter="Companies view">☆ Save view</button>
-    <span class="rescount">${plural(rows.length, "company", "companies")} of ${DB.companies.length}</span></div>`;
+    <span class="rescount">${plural(rows.length, "company", "companies")}${rows.length < DB.companies.length ? ` of ${DB.companies.length}` : ""}</span></div>`;
   const content = mode === "table" ? dataTable({ id: "companies", rows, columns: COMPANY_COLS, presets: COMPANY_PRESETS, compareKind: "company", title: "", exportName: "seminexus-companies", sort: { k: "verification", d: 1 } })
     : !rows.length ? empty({ title: "No companies matched your filters.", tips: ["removing one filter", "choosing a broader equipment group", "clearing the text filter"] })
     : mode === "grid" ? `<div class="cards">${rows.slice(0, 300).map(card).join("")}</div>` : `<div class="rlist">${rows.slice(0, 300).map(rowItem).join("")}</div>`;

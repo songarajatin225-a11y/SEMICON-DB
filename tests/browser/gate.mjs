@@ -20,6 +20,7 @@ const errs = []; p.on("pageerror", e => errs.push(e.message));
 await p.goto(base + "#/companies"); await p.waitForSelector(".gate input");
 t("locked visitor sees the passcode screen", await p.isVisible(".gate h1"), "no gate");
 t("app shell stays hidden while locked", (await p.$eval(".hdr", e => getComputedStyle(e).visibility)) === "hidden", "header visible");
+t("the passcode card sits on the landing page", await p.isVisible(".lp") && await p.evaluate(() => document.querySelector(".gate").classList.contains("over")), "separate screen");
 t("passcode screen shows the creator credit", (await p.textContent(".gate")).includes("Created by Jatin Songara"), "no credit");
 t("passcode field is focused", await p.evaluate(() => document.activeElement?.id === "gate-code"), "not focused");
 await p.waitForTimeout(300);
@@ -37,14 +38,17 @@ t("empty submission asks for the passcode", (await p.$eval(".gate-err", e => e.t
 const code = process.env.SEMICONDB_PASSCODE;
 if (code) {
   await p.fill("#gate-code", code); await p.press("#gate-code", "Enter");
-  await p.waitForSelector("main h1", { timeout: 20000 });
-  t("correct passcode unlocks and loads the app", !(await p.$(".gate")) && (await p.$eval("main h1", e => e.textContent)).includes("Companies"), "still locked");
+  await p.waitForSelector("#app h1", { timeout: 20000 });
+  t("correct passcode unlocks and loads the app", !(await p.$(".gate")) && (await p.$eval("#app h1", e => e.textContent)).includes("Companies"), "still locked");
   t("footer and sidebar show the creator credit", (await p.textContent("footer.foot")).includes("Created by Jatin Songara") && (await p.textContent("#rail")).includes("Created by Jatin Songara"), "no credit");
   t("unlock is remembered on this device", (await p.evaluate(k => localStorage.getItem(k), GATE_KEY)) === GATE_HASH, "not stored");
-  await p.reload(); await p.waitForSelector("main h1");
+  await p.reload(); await p.waitForSelector("#app h1");
   t("reload stays unlocked", !(await p.$(".gate")), "gate shown again");
-  await p.click("#lockbtn"); await p.waitForSelector(".gate input");
-  t("Lock asks for the passcode again", (await p.evaluate(k => localStorage.getItem(k), GATE_KEY)) === null, "still stored");
+  await p.click("#lockbtn"); await p.waitForSelector(".lp h1");
+  t("Lock returns to the landing page", !(await p.$(".gate")) && !new URL(p.url()).hash && !(await p.isVisible(".hdr")), p.url());
+  t("Lock clears the stored unlock", (await p.evaluate(k => localStorage.getItem(k), GATE_KEY)) === null, "still stored");
+  await p.click(".lp-nav [data-enter]"); await p.waitForSelector(".gate input");
+  t("Enter asks for the passcode again after Lock", await p.isVisible(".gate h1"), "no gate");
 } else console.log("SKIP  correct-passcode path (set SEMICONDB_PASSCODE to run it)");
 
 await p.close();

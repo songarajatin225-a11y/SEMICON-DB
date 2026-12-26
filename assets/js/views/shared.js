@@ -84,9 +84,9 @@ export function historySection(r) {
 export function conflictsFor(id) {
   const cs = DB.quality.conflicts.filter(c => c.entity === id || (c.also || []).includes(id));
   if (!cs.length) return "";
-  return cs.map(c => `<div class="callout crit"><b>⚠ Conflicting source data — ${esc(c.field)}</b> <span class="pill">${esc(c.status)}</span>
+  return cs.map(c => `<div class="callout warn"><b>Sources disagree: ${esc(c.field)}</b> <span class="pill">${esc(c.status)}</span>
     <table class="spec" style="margin-top:6px"><tbody>${c.claims.map(k => `<tr><th>${k.source_id ? `<button class="srcbtn" data-sources="${esc(k.source_id)}">↗ ${esc(k.source_id)}</button>` : "Unnumbered report"}</th><td>${esc(k.value)}</td></tr>`).join("")}</tbody></table>
-    <div class="xs" style="margin-top:4px">${esc(c.note || "")} Not silently resolved — both claims are kept.</div></div>`).join("");
+    <div class="xs" style="margin-top:4px">${esc(c.note || "")} Both claims are kept until one is settled.</div></div>`).join("");
 }
 export { ws };
 

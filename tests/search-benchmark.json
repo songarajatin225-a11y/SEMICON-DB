@@ -480,6 +480,55 @@
     "MDL-000617"
    ],
    "top": 25
+  },
+  {
+   "q": "HA1210",
+   "expect": [
+    "MDL-000621"
+   ],
+   "top": 10
+  },
+  {
+   "q": "T5801",
+   "expect": [
+    "MDL-000624"
+   ],
+   "top": 10
+  },
+  {
+   "q": "Terafab",
+   "expect": [
+    "FAC-000087"
+   ],
+   "top": 10
+  },
+  {
+   "q": "Intel Fab 62",
+   "expect": [
+    "FAC-000088"
+   ],
+   "top": 10
+  },
+  {
+   "q": "TSMC Texas",
+   "expect": [
+    "FAC-000083"
+   ],
+   "top": 10
+  },
+  {
+   "q": "Micron Tongluo",
+   "expect": [
+    "FAC-000074"
+   ],
+   "top": 10
+  },
+  {
+   "q": "PSMC Tongluo",
+   "expect": [
+    "FAC-000074"
+   ],
+   "top": 10
   }
  ],
  "resolve": [
