@@ -95,3 +95,15 @@ Stored in `quality.json → conflicts`, never resolved silently: each lists the 
 ## AI-ready queries
 
 The graph answers questions directly, e.g. “Which companies manufacture SiC wafer equipment?” → models with `supports_material → MAT(SiC)` → `manufactures` ← companies; “What subsystems are inside an etch tool?” → `EQP-A08.*` `contains` → subsystems; “Which companies have India manufacturing?” → `present_in` edges with `detail.type` containing Manufacturing.
+
+## Batch updates to earlier records (Batch 21 onwards)
+
+A batch file can refresh earlier records without editing the batch that first captured them:
+
+| Key | Purpose |
+|---|---|
+| `fu` | Facility updates: `id`, new `history` milestones, optional `invest` and `set` (replaced fields), `src`, `note` |
+| `pu` | Programme updates: `id`, new `facts`, optional `set` |
+| `mk` | Market rows: `metric`, `region_or_segment`, `period`, `value_usd_b`, `change`, `source_id` |
+
+Every update carries its own sources. An unknown id stops the build. The facility's `last_updated` and `last_verified` move to the batch date.

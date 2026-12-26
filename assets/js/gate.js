@@ -26,7 +26,7 @@ async function verify(code) {
 }
 
 const CSS = `
-html.locked body>*:not(.gate){visibility:hidden}
+html.locked body>*:not(.gate):not(.lp){visibility:hidden}
 .gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:var(--bg,#F3F5F7);color:var(--ink,#0E1C22);font-family:var(--font,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif)}
 .gate-card{width:min(400px,100%);background:var(--surface,#fff);border:1px solid var(--line,#DDE3E7);border-radius:16px;padding:28px 26px 24px;box-shadow:0 2px 6px rgba(14,28,34,.06),0 12px 32px rgba(14,28,34,.10)}
 .gate-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:750;letter-spacing:.2px}
@@ -38,15 +38,17 @@ html.locked body>*:not(.gate){visibility:hidden}
 .gate input:focus{outline:3px solid var(--primary-wash,#E2F2F2);border-color:var(--primary-2,#0E9497)}
 .gate input[aria-invalid="true"]{border-color:var(--crit,#A12D2D)}
 .gate button{margin-top:12px;width:100%;font:inherit;font-weight:650;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--primary,#00696C);background:var(--primary,#00696C);color:var(--surface,#fff);cursor:pointer}
+.gate .gate-back{background:none;color:var(--ink-2,#3F5157);border-color:var(--line,#DDE3E7)}
 .gate button:disabled{opacity:.7;cursor:progress}
 .gate .gate-err{min-height:1.4em;margin:10px 0 0;font-size:12.5px;color:var(--crit,#A12D2D)}
 .gate .gate-note{margin:14px 0 0;font-size:11.5px;color:var(--ink-3,#5A6A70)}
 .gate .gate-credit{margin-top:6px;padding-top:12px;border-top:1px solid var(--line-2,#EAEEF1)}`;
 
-// Resolves once the visitor is unlocked; shows the passcode screen if needed.
-export function ensureUnlocked() {
+// Resolves true once the visitor is unlocked; shows the passcode screen if needed.
+// With onBack (opened from the landing page) it can be dismissed, and then resolves false.
+export function ensureUnlocked({ onBack = false } = {}) {
   const root = document.documentElement;
-  if (isUnlocked()) { root.classList.remove("locked"); return Promise.resolve(); }
+  if (isUnlocked()) { root.classList.remove("locked"); return Promise.resolve(true); }
   root.classList.add("locked");
   const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
   const gate = document.createElement("div");
@@ -58,14 +60,20 @@ export function ensureUnlocked() {
       <label for="gate-code">Passcode</label>
       <input id="gate-code" name="code" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="gate-err">
       <button type="submit">Unlock</button>
+      ${onBack ? `<button type="button" class="gate-back">Back</button>` : ""}
       <div class="gate-err" id="gate-err" role="alert"></div>
       <p class="gate-note">You stay unlocked on this device until you choose Lock.</p>
       <p class="gate-note gate-credit">Created by <b>Jatin Songara</b></p>
     </form>`;
   document.body.appendChild(gate);
-  const form = gate.querySelector("form"), input = gate.querySelector("input"), btn = gate.querySelector("button"), err = gate.querySelector(".gate-err");
+  const form = gate.querySelector("form"), input = gate.querySelector("input"), btn = gate.querySelector("button[type=submit]"), err = gate.querySelector(".gate-err");
   input.focus();
   return new Promise(resolve => {
+    if (onBack) {
+      const back = () => { gate.remove(); style.remove(); resolve(false); };
+      gate.querySelector(".gate-back").addEventListener("click", back);
+      gate.addEventListener("keydown", e => { if (e.key === "Escape") back(); });
+    }
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const code = input.value.trim();
@@ -78,7 +86,7 @@ export function ensureUnlocked() {
       if (!ok) { err.textContent = "That passcode isn't right. Try again."; input.setAttribute("aria-invalid", "true"); input.select(); return; }
       write(HASH);
       gate.remove(); style.remove(); root.classList.remove("locked");
-      resolve();
+      resolve(true);
     });
     input.addEventListener("input", () => { input.removeAttribute("aria-invalid"); err.textContent = ""; });
   });

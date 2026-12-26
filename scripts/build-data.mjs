@@ -25,10 +25,24 @@ const L = JSON.parse(fs.readFileSync(path.join(OUT, "legacy/legacy_snapshot.json
 // Later batches staged by scripts/import.mjs (data/batches/*.json, Batch-1 row format) flow through the same pipeline.
 const BATCH_DIR = path.join(OUT, "batches");
 const BATCHES = fs.existsSync(BATCH_DIR) ? fs.readdirSync(BATCH_DIR).filter(f => f.endsWith(".json")).sort().map(f => JSON.parse(fs.readFileSync(path.join(BATCH_DIR, f), "utf8"))) : [];
-BATCHES.forEach(b => { ["co", "pr", "src", "st", "cu", "cr"].forEach(k => L[k].push(...(b[k] || []))); });
+BATCHES.forEach(b => { ["co", "pr", "src", "st", "cu", "cr", "mk"].forEach(k => L[k].push(...(b[k] || []))); });
 const sumB = k => BATCHES.reduce((a, b) => a + (b[k] || []).length, 0);
 const FAC_ROWS = BATCHES.flatMap(b => (b.fa || []).map(f => ({ ...f, batch: b.batch, created: b.created })));
 const PROGRAM_ROWS = BATCHES.flatMap(b => (b.pg || []).map(p => ({ ...p, batch: b.batch })));
+// Later batches refresh earlier records without rewriting them: `fu` adds dated milestones / replaces named fields on a facility,
+// `pu` adds facts to a programme. Every update carries its own sources; the original batch file stays as captured.
+const joinSrc = (...x) => [...new Set(x.filter(Boolean).flatMap(v => v.split(";")))].join(";");
+BATCHES.forEach(b => {
+  (b.fu || []).forEach(u => {
+    const f = FAC_ROWS.find(x => x.id === u.id); if (!f) throw new Error(`${b.batch}: facility update for unknown record ${u.id}`);
+    Object.assign(f, u.set || {}, { history: [...f.history, ...(u.history || [])], invest: [...(f.invest || []), ...(u.invest || [])], src: joinSrc(f.src, u.src),
+      notes: [f.notes, u.note && `Update ${b.created}: ${u.note}`].filter(Boolean).join(" "), updated: b.created, updated_batch: b.batch });
+  });
+  (b.pu || []).forEach(u => {
+    const p = PROGRAM_ROWS.find(x => x.id === u.id); if (!p) throw new Error(`${b.batch}: programme update for unknown record ${u.id}`);
+    Object.assign(p, u.set || {}, { facts: [...p.facts, ...(u.facts || [])] });
+  });
+});
 const BATCH_OF_SOURCE = new Map(BATCHES.flatMap(b => (b.src || []).map(x => [x.id, b.created])));
 // temporal fields: which batch first added a company / model row (Batch 1 = legacy snapshot)
 const BATCH_OF_CO = new Map(BATCHES.flatMap(b => (b.co || []).map(x => [x.id, b])));
@@ -448,7 +462,7 @@ const facilities = FAC_ROWS.map(f => {
     investment, investment_conflict: investment.length > 1, capacity: f.capacity || null, technology: f.technology || null, wafer_size: f.wafer || null, products: f.products || null, jobs: f.jobs || null,
     verification: "PARTIALLY_VERIFIED", confidence: f.conf || "MEDIUM", evidence_depth: "SEARCH_SUMMARY",
     notes: [f.notes, `${f.batch} (${f.created}): facts from titles and search-result summaries of the cited government releases and news reports; pages not read directly. Unknown fields are left empty, not estimated.`].filter(Boolean).join(" "),
-    source_ids: srcIds(f.src), batch: f.batch, dates: { first_added: f.created, last_verified: f.created } };
+    source_ids: srcIds(f.src), batch: f.batch, dates: { first_added: f.created, last_updated: f.updated || f.created, last_verified: f.updated || f.created } };
 });
 // Policy / programme records. facility_ids are DERIVED: facilities whose own scheme field names the programme (basis shown in the UI).
 const programs = PROGRAM_ROWS.map(p => ({ id: p.id, name: p.name, country: p.country, jurisdiction: p.jurisdiction || p.country, type: p.type || "INCENTIVE", announced: p.announced || null, status: p.status || "UNKNOWN",
@@ -620,6 +634,13 @@ const write = (f, obj) => fs.writeFileSync(path.join(OUT, f), JSON.stringify(obj
 Object.entries(entities).forEach(([k, v]) => write(`${k}.json`, v));
 write("claims.json", { built: BUILD_DATE, count: claims.length, policy: ["DIRECTLY_STATED", "DIRECTLY_SPECIFIED", "CALCULATED", "ANALYST_ESTIMATE", "INFERRED", "UNVERIFIED"], claims });
 write("intel.json", intel); write("quality.json", quality); write("reference.json", reference); write("meta.json", meta);
+// Aggregate counts for the public landing page (shown before the passcode screen, so no records go in here).
+const nOf = re => new Set(processes.filter(p => re.test(p.name)).flatMap(p => p.model_ids)).size;
+write("landing.json", { evidence_as_of: LATEST,
+  counts: { companies: companies.length, models: models.length, facilities: facilities.length, facility_countries: uniq(facilities.map(f => f.country)).length, processes: processes.length, programs: programs.length, sources: sources.length, relationships: rels.length, conflicts: CONFLICTS.length },
+  steps: { wafer: nOf(/^(crystal growth|wafer slicing|wafer polishing)/i), deposition: nOf(/^deposition/i), lithography: nOf(/^(photoresist|lithography|develop)/i), etch: nOf(/^etch/i), test: nOf(/^wafer probe/i), dicing: nOf(/^dicing/i) },
+  sites: Object.entries(facilities.reduce((a, f) => (a[f.status_class] = (a[f.status_class] || 0) + 1, a), {})).map(([k, v]) => ({ status: k, n: v })),
+  groups: groups.map(([, name]) => name) });
 write("bundle.json", { meta, reference, quality, intel: { ...intel, programs }, ...entities });
 const size = fs.statSync(path.join(OUT, "bundle.json")).size;
 console.log(`SEMINEXUS ${SCHEMA_VERSION} build: ${Object.entries(counts).map(([k, v]) => `${k}=${v}`).join(" ")}`);

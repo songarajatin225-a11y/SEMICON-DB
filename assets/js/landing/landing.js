@@ -1,0 +1,139 @@
+// Public landing page, shown at the bare site address before the passcode screen.
+// It loads only aggregate counts (data/landing.json); no records are downloaded until the visitor is unlocked.
+import { createWafer } from "./wafer.js";
+
+const STEPS = [
+  { k: "wafer", t: "Start with bare silicon", d: "A crystal is grown, sliced and polished until the wafer is a mirror.", u: "wafer-making models" },
+  { k: "deposition", t: "Deposit a film", d: "Layers thinner than a wavelength of light go down. Their thickness is what gives the wafer its colour.", u: "deposition models" },
+  { k: "lithography", t: "Print the pattern", d: "Under yellow light, which leaves the resist unexposed, a scanner steps from die to die.", u: "lithography and resist models" },
+  { k: "etch", t: "Etch it in", d: "Plasma removes what the resist leaves open, and the pattern becomes structure.", u: "etch models" },
+  { k: "test", t: "Probe every die", d: "Needles touch down on each die and sort the good ones from the bad.", u: "wafer probe models" },
+  { k: "dicing", t: "Cut it apart", d: "A blade or laser runs down the streets, and one wafer becomes hundreds of chips.", u: "dicing models" },
+];
+// Process state at the end of each stage; scrolling interpolates between neighbours.
+const HERO = { film: 1, print: 1, etch: 1, amber: 0, test: 0, dice: 0 };
+const KEYS = [
+  { film: 0, print: 0, etch: 0, amber: 0, test: 0, dice: 0 },
+  { film: 1, print: 0, etch: 0, amber: 0, test: 0, dice: 0 },
+  { film: 1, print: 1, etch: 0, amber: 1, test: 0, dice: 0 },
+  { film: 1, print: 1, etch: 1, amber: 0, test: 0, dice: 0 },
+  { film: 1, print: 1, etch: 1, amber: 0, test: 1, dice: 0 },
+  { film: 1, print: 1, etch: 1, amber: 0, test: 1, dice: 1 },
+];
+const STATUS = [["ANNOUNCED", "Announced"], ["PLANNED", "Planned"], ["UNDER_CONSTRUCTION", "Under construction"], ["EQUIPMENT_INSTALLATION", "Tools going in"], ["PILOT", "Pilot"], ["PRODUCTION", "In production"]];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n = x => Number(x).toLocaleString("en-GB");
+const LOGO = `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><g fill="var(--lp-bg)"><rect x="8" y="8" width="7" height="7" rx="1"/><rect x="17" y="8" width="7" height="7" rx="1" opacity=".65"/><rect x="8" y="17" width="7" height="7" rx="1" opacity=".65"/><rect x="17" y="17" width="7" height="7" rx="1"/></g></svg>`;
+const words = s => s.split(" ").map((w, i) => `<span class="lp-w"><span style="--i:${i}">${w}</span></span>`).join(" ");
+
+function markup(L) {
+  const c = L.counts, date = new Date(L.evidence_as_of + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const site = Object.fromEntries(L.sites.map(s => [s.status, s.n])), top = Math.max(...STATUS.map(([k]) => site[k] || 0), 1);
+  const items = L.groups.map(g => `<li>${esc(g)}</li>`).join("");
+  return `
+  <div class="lp-back" aria-hidden="true"><div class="lp-amber"></div><div class="lp-disc"></div><canvas></canvas></div>
+  <header class="lp-nav"><span class="lp-brand">${LOGO}SEMINEXUS</span>
+    <nav aria-label="Page"><button type="button" data-to="story">Process</button><button type="button" data-to="inside">What’s inside</button></nav>
+    <button type="button" class="lp-btn sm" data-enter>Enter</button></header>
+  <main>
+    <section class="lp-hero"><div class="lp-copy">
+      <h1 aria-label="The machines behind every chip"><span aria-hidden="true">${words("The machines behind every chip")}</span></h1>
+      <p>SEMINEXUS maps ${n(c.companies)} equipment companies, the ${n(c.models)} models they build and ${n(c.facilities)} manufacturing sites. Every fact links to its source.</p>
+      <div class="lp-cta"><button type="button" class="lp-btn" data-enter>Enter the database</button><button type="button" class="lp-link" data-to="story">Follow a wafer</button></div>
+    </div></section>
+
+    <section class="lp-story" id="lp-story" aria-label="How a wafer becomes chips"><div class="lp-pin">
+      <div class="lp-steps">${STEPS.map((s, i) => `<article class="lp-step${i ? "" : " on"}"><h2>${s.t}</h2><p>${s.d}</p><p class="lp-count"><b>${n(L.steps[s.k])}</b> ${s.u} in the database</p></article>`).join("")}</div>
+      <ol class="lp-rail">${STEPS.map((s, i) => `<li><button type="button" data-step="${i}"${i ? "" : ' aria-current="step"'} aria-label="${s.t}"><i></i></button></li>`).join("")}</ol>
+    </div></section>
+
+    <div class="lp-solid">
+      <div class="lp-marquee" role="group" aria-label="Equipment groups covered"><div class="lp-belt"><div class="lp-track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></div><button type="button" class="lp-pause" aria-pressed="false">Pause</button></div>
+      <section class="lp-inside" id="lp-inside"><h2 class="lp-h">Built so you can check it</h2>
+        <div class="lp-bento">
+          <article class="lp-card evidence" data-seen><h3>From claim to source</h3>
+            <ol class="lp-chain"><li><small>Claim</small>TSMC plans a 2 nm fab in Brazos County, Texas</li><li><small>Status</small>Announced, 17 December 2026</li><li><small>Source</small>Focus Taiwan, numbered and linked</li><li><small>Not found</small>Production date, so it is left blank</li></ol></article>
+          <article class="lp-card sites" data-seen><h3>${n(c.facilities)} sites in ${n(c.facility_countries)} countries</h3><p>Each site’s stage is its latest dated milestone, never a guess.</p>
+            <ul class="lp-bars">${STATUS.map(([k, l], i) => `<li><b>${site[k] || 0}</b><i style="--h:${((site[k] || 0) / top).toFixed(3)};--i:${i}"></i><span>${l}</span></li>`).join("")}</ul></article>
+          <article class="lp-card graph" data-seen><h3>${n(c.relationships)} connections</h3><p>Go from a company to its tools, the steps they perform and the fabs that need them.</p>
+            <svg viewBox="0 0 320 120" role="img" aria-label="Company, model, process and fab linked in a chain"><path pathLength="1" d="M40 78 C70 78 82 34 118 34 S170 84 202 84 S252 40 282 40"/><g><circle cx="40" cy="78" r="8"/><circle cx="118" cy="34" r="8"/><circle cx="202" cy="84" r="8"/><circle cx="282" cy="40" r="8"/></g><g class="t"><text x="40" y="104">Company</text><text x="118" y="16">Model</text><text x="202" y="110">Process</text><text x="282" y="22">Fab</text></g></svg></article>
+          <article class="lp-card policy"><h3>${n(c.programs)} policy programmes</h3><p>Chip acts, tax credits and export controls, linked to the sites that name them.</p></article>
+          <article class="lp-card clash"><h3>${n(c.conflicts)} open conflicts</h3><p>When sources disagree, both figures stay visible until one is settled.</p></article>
+        </div></section>
+    </div>
+
+    <section class="lp-end"><h2>Start with any machine</h2><p>${n(c.sources)} numbered sources, current to ${date}.</p><button type="button" class="lp-btn" data-enter>Enter the database</button></section>
+  </main>
+  <footer class="lp-foot"><span>Created by <b>Jatin Songara</b></span><span>Access is by passcode</span></footer>`;
+}
+
+const loadCss = () => new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = new URL("../../css/landing.css", import.meta.url).href; l.onload = l.onerror = () => res(l); document.head.appendChild(l); });
+
+// Shows the page and resolves once the visitor may go in. `unlock({ onBack })` resolves true when unlocked, false when they went back.
+export async function showLanding(unlock) {
+  const [L, css] = await Promise.all([fetch("data/landing.json").then(r => { if (!r.ok) throw new Error("landing.json " + r.status); return r.json(); }), loadCss()]);
+  const root = document.documentElement, lp = document.createElement("div");
+  lp.className = "lp"; lp.innerHTML = markup(L); document.body.appendChild(lp);
+  const $ = s => lp.querySelector(s), $$ = s => [...lp.querySelectorAll(s)];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const canvas = $("canvas"), wafer = createWafer(canvas); lp.classList.toggle("no-gl", !wafer);
+  const story = $(".lp-story"), end = $(".lp-end"), solid = $(".lp-solid"), steps = $$(".lp-step"), ticks = $$(".lp-rail button"), amber = $(".lp-amber"), copy = $(".lp-copy");
+  let alive = true, raf = 0, last = 0, spin = -.35, y = scrollY, px = 0, py = 0, tx = 0, ty = 0, step = 0, geo;
+
+  const measure = () => { const top = e => e.getBoundingClientRect().top + scrollY; geo = { w: innerWidth, h: innerHeight, story: top(story), len: story.offsetHeight - innerHeight, solid: top(solid), end: top(end), copy: top(copy) + copy.offsetHeight }; };
+  function state() {
+    const { w, h } = geo, small = w < 820, into = clamp(y / Math.max(1, geo.story)), run = clamp((y - geo.story) / geo.len) * STEPS.length;
+    const i = Math.min(STEPS.length - 1, Math.floor(run)), f = clamp((run - i) / .72), from = i ? KEYS[i - 1] : KEYS[0], to = KEYS[i];
+    let s = Object.fromEntries(Object.keys(HERO).map(k => [k, mix(from[k], to[k], calm.matches ? 1 : k === "print" || k === "test" ? f : ease(clamp(f * 1.6)))]));
+    if (into < 1) Object.keys(HERO).forEach(k => (s[k] = mix(HERO[k], KEYS[0][k], ease(into))));
+    const a = small ? { x: .5 * w, y: Math.max(.93 * h, geo.copy + .62 * w), size: .62 * w } : { x: .8 * w, y: .55 * h, size: Math.min(.6 * h, .37 * w) };
+    const b = small ? { x: .5 * w, y: .36 * h, size: Math.min(.41 * w, .25 * h) } : { x: .67 * w, y: .51 * h, size: Math.min(.4 * h, .27 * w) };
+    const t = ease(into); let pos = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), size: mix(a.size, b.size, t) };
+    if (y > geo.solid) { s = { ...HERO }; pos = { x: .5 * w, y: h * 1.02, size: Math.min(.52 * h, .62 * w) }; }
+    pos.size *= 1 - .15 * s.dice;
+    return { ...s, ...pos, shot: i === 2 && into === 1 && f > 0 && f < 1 && !calm.matches ? 1 : 0, i };
+  }
+  function paint() {
+    const s = state();
+    if (s.i !== step) { steps[step].classList.remove("on"); ticks[step].removeAttribute("aria-current"); step = s.i; steps[step].classList.add("on"); ticks[step].setAttribute("aria-current", "step"); }
+    amber.style.opacity = s.amber; lp.classList.toggle("is-litho", s.amber > .5);
+    wafer?.draw({ ...s, spin, tiltX: -.42 + ty * .1, tiltY: .16 + tx * .14 });
+  }
+  const covered = () => y > geo.solid && y + geo.h < geo.end;   // an opaque section hides the wafer completely
+  function frame(now) {
+    raf = 0; if (!alive) return;
+    const dt = Math.min(64, now - last || 16); last = now;
+    const k = 1 - Math.exp(-dt / 90); y = Math.abs(scrollY - y) > geo.h * 2 ? scrollY : mix(y, scrollY, k); tx = mix(tx, px, k * .5); ty = mix(ty, py, k * .5); spin += dt * .00004;
+    if (!covered()) { paint(); wafer?.pace(dt); }
+    wake();
+  }
+  function wake() { if (raf || !alive || document.hidden) return; if (calm.matches) { y = scrollY; paint(); return; } raf = requestAnimationFrame(frame); }
+
+  const ac = new AbortController(), on = (t, e, f, o = {}) => t.addEventListener(e, f, { signal: ac.signal, ...o });
+  on(window, "scroll", () => { lp.classList.toggle("scrolled", scrollY > 24); if (calm.matches) wake(); }, { passive: true });
+  on(window, "resize", () => { measure(); wafer?.resize(); wake(); });
+  on(document, "visibilitychange", () => { last = 0; wake(); });
+  on(calm, "change", wake);
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) on(window, "pointermove", e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }), { threshold: .35 });
+  $$("[data-seen]").forEach(e => seen.observe(e));
+  const go = top => scrollTo({ top, behavior: calm.matches ? "auto" : "smooth" });
+
+  measure(); root.classList.add("lp-ready"); wake();
+  document.fonts?.ready.then(() => { if (alive) { measure(); wake(); } });
+
+  return new Promise(resolve => {
+    const leave = () => { alive = false; cancelAnimationFrame(raf); ac.abort(); seen.disconnect(); wafer?.dispose(); lp.remove(); css.remove(); root.classList.remove("landing", "lp-ready"); scrollTo(0, 0); resolve(); };
+    const enter = async from => { lp.inert = true; const ok = await unlock({ onBack: true }); if (ok) leave(); else { lp.inert = false; from?.focus({ preventScroll: true }); } };
+    on(lp, "click", e => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.matches("[data-enter]")) enter(t);
+      else if (t.dataset.to) { measure(); go(t.dataset.to === "story" ? geo.story + 2 : $("#lp-" + t.dataset.to).getBoundingClientRect().top + scrollY - 60); }
+      else if (t.dataset.step) { measure(); go(geo.story + geo.len * ((+t.dataset.step + .6) / STEPS.length)); }
+      else if (t.matches(".lp-pause")) { const p = lp.classList.toggle("paused"); t.setAttribute("aria-pressed", p); t.textContent = p ? "Play" : "Pause"; }
+    });
+    // a record link pasted while the landing page is open goes straight to the passcode screen or the record
+    on(window, "hashchange", () => { if (/^#\//.test(location.hash)) enter(null); });
+  });
+}

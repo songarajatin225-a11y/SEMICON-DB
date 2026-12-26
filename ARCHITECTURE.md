@@ -68,3 +68,11 @@ Scaling path: pagination caps DOM size (≈1.5k nodes on the product explorer); 
 ### Accessibility
 
 Semantic landmarks, skip link, one `h1` per page (focused on navigation), labelled controls, `aria-sort` on sortable headers, `aria-current` in navigation and breadcrumbs, modal dialogs with focus return, combobox/listbox palette, keyboard-operable map bubbles, table alternatives for every chart/graph/map, visible focus, reduced-motion support, WCAG-aware colour tokens in light and dark themes.
+
+## Landing page (26 Dec 2026)
+
+- `index.html` adds `html.landing` when the address has no hash. `entry.js` then loads `assets/js/landing/landing.js` and `assets/css/landing.css`; other visits never download them.
+- `landing/wafer.js` draws the wafer with one WebGL2 fragment shader. Process steps are uniforms set from the scroll position. Without WebGL2 a CSS disc is shown.
+- `data/landing.json` holds aggregate counts only, written by the build. No record data is fetched before unlocking.
+- "Enter" calls `ensureUnlocked({ onBack: true })`; Back or Escape returns to the landing page.
+- The font is Archivo (SIL OFL 1.1, licence in `assets/fonts/`), self-hosted.

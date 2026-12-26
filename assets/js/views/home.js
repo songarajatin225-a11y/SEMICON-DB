@@ -29,6 +29,7 @@ export function home() {
   const conf = countBy(C, c => c.confidence.level);
   const recent = [...C, ...M].filter(r => r.dates?.latest_source_date).sort((a, b) => b.dates.latest_source_date.localeCompare(a.dates.latest_source_date)).slice(0, 8);
   const mk = DB.intel.market.filter(m => m.metric === "Equipment billings" && m.region_or_segment !== "World"), world = DB.intel.market.find(m => m.region_or_segment === "World");
+  const later = DB.intel.market.filter(m => /^(Quarterly equipment billings|Equipment sales forecast)$/.test(m.metric));
   // segments are categorical (identity, not rank): fixed slots from the validated categorical palette
   const segColors = { "Front-End": "var(--c1)", "Back-End": "var(--c2)", "Test": "var(--c3)", "Advanced Packaging": "var(--c4)", "Display": "var(--c5)", "Automation & Facilities": "var(--c6)", "Wafer Manufacturing": "var(--c7)", Other: "var(--s4)" };
   const F = DB.facilities || [], P = DB.intel.programs || [];
@@ -110,6 +111,7 @@ export function home() {
 
   <div class="panel sec"><div class="eyebrow">Market context</div><h2>2025 equipment billings by region</h2>
     ${bars(mk.map(r => ({ l: r.region_or_segment, v: r.value_usd_b, lab: `$${r.value_usd_b.toFixed(1)} B <span class="muted">${esc(r.change)}</span>`, tip: `${r.region_or_segment}: $${r.value_usd_b} B, ${r.change} vs 2024` })), { lw: 110 })}
-    <p class="note">World total $${world.value_usd_b} B (${esc(world.change)}). Source: <button class="srcbtn" data-sources="${world.source_id}">↗ SEMI (${esc(world.source_id)})</button></p></div>`;
+    <p class="note">World total $${world.value_usd_b} B (${esc(world.change)}). Source: <button class="srcbtn" data-sources="${world.source_id}">↗ SEMI (${esc(world.source_id)})</button></p>
+    ${later.length ? `<h3 style="margin-top:14px">Latest from SEMI</h3><table class="spec"><tbody>${later.map(m => `<tr><th>${esc(m.metric)}<span class="sub">${esc(m.region_or_segment)} · ${esc(m.period)}</span></th><td>$${m.value_usd_b} B${m.change !== "N/A" ? ` <span class="muted">${esc(m.change)}</span>` : ""} <button class="srcbtn" data-sources="${m.source_id}">↗ source</button></td></tr>`).join("")}</tbody></table><p class="note">Forecast rows are SEMI's projections, not results.</p>` : ""}</div>`;
   return { title: "Command centre", html };
 }

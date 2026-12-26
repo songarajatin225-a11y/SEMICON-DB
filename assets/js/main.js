@@ -23,7 +23,7 @@ const NAV = [
 function renderNav(section) {
   const n = k => (k && DB[k] ? DB[k].length : null);
   $("#rail").innerHTML = NAV.map(([g, items]) => `<h4>${esc(g)}</h4>${items.map(([p, l, k]) => `<a href="#/${p}"${(section || "") === p ? ' aria-current="page"' : ""}><span>${esc(l)}</span>${n(k) != null ? `<span class="n">${n(k).toLocaleString()}</span>` : ""}</a>`).join("")}`).join("")
-    + `<h4>Editions</h4><a href="legacy/"><span>Legacy atlas (v1)</span><span class="n">↗</span></a>
+    + `<h4>Editions</h4><a href="./"><span>Landing page</span></a><a href="legacy/"><span>Legacy atlas (v1)</span><span class="n">↗</span></a>
     <p class="asof">Created by <b>Jatin Songara</b><br>Evidence as of <b>${esc(DB.meta?.evidence_as_of || "")}</b><br>Schema ${esc(DB.meta?.schema_version || "")} · ${DB.sources ? DB.sources.length : ""} numbered sources</p>`;
 }
 
