@@ -3,6 +3,7 @@
 // RAW (data/legacy/legacy_snapshot.json + scripts/reference/*) → VALIDATE → NORMALIZE → DEDUPLICATE
 // → LINK ENTITIES → ATTACH SOURCES → QUALITY CHECK → PUBLISH (data/*.json + data/bundle.json).
 // The legacy snapshot is never modified. No value is invented: missing legacy values ("N/A") become null.
+import { STEPS, stepProcesses } from "../assets/js/landing/process.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -635,10 +636,9 @@ Object.entries(entities).forEach(([k, v]) => write(`${k}.json`, v));
 write("claims.json", { built: BUILD_DATE, count: claims.length, policy: ["DIRECTLY_STATED", "DIRECTLY_SPECIFIED", "CALCULATED", "ANALYST_ESTIMATE", "INFERRED", "UNVERIFIED"], claims });
 write("intel.json", intel); write("quality.json", quality); write("reference.json", reference); write("meta.json", meta);
 // Aggregate counts for the public landing page (shown before the passcode screen, so no records go in here).
-const nOf = re => new Set(processes.filter(p => re.test(p.name)).flatMap(p => p.model_ids)).size;
 write("landing.json", { evidence_as_of: LATEST,
   counts: { companies: companies.length, models: models.length, facilities: facilities.length, facility_countries: uniq(facilities.map(f => f.country)).length, processes: processes.length, programs: programs.length, sources: sources.length, relationships: rels.length, conflicts: CONFLICTS.length },
-  steps: { wafer: nOf(/^(crystal growth|wafer slicing|wafer polishing)/i), deposition: nOf(/^deposition/i), lithography: nOf(/^(photoresist|lithography|develop)/i), etch: nOf(/^etch/i), test: nOf(/^wafer probe/i), dicing: nOf(/^dicing/i) },
+steps: Object.fromEntries(STEPS.map(x => { const ps = stepProcesses(x, processes); return [x.k, { n: new Set(ps.flatMap(p => p.model_ids)).size, id: ps[0].id }]; })),
   sites: Object.entries(facilities.reduce((a, f) => (a[f.status_class] = (a[f.status_class] || 0) + 1, a), {})).map(([k, v]) => ({ status: k, n: v })),
   groups: groups.map(([, name]) => name) });
 write("bundle.json", { meta, reference, quality, intel: { ...intel, programs }, ...entities });

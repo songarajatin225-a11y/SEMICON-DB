@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { execSync } from "node:child_process";
-import { unlock } from "./unlock.mjs";
+import { unlock, GATE_HASH, GATE_KEY } from "./unlock.mjs";
 const base = process.argv[2] || "http://localhost:8765/";
 const pw = process.env.PLAYWRIGHT_PATH || path.join(execSync("npm root -g").toString().trim(), "playwright");
 const { chromium } = createRequire(import.meta.url)(pw);
@@ -34,10 +34,28 @@ t("no records are downloaded while locked", !p.fetched.some(u => /data\/(?!landi
 await p.close();
 
 p = await open(wide, true);
-await p.click(".lp-hero [data-enter]"); await p.waitForSelector("main h1", { timeout: 20000 }); await p.waitForSelector("footer.foot");
+await p.click(".lp-hero [data-enter]"); await p.waitForSelector("#app h1", { timeout: 20000 }); await p.waitForSelector("footer.foot");
 t("an unlocked visitor goes straight in", !(await p.$(".lp")) && !(await p.$(".gate")) && new URL(p.url()).hash === "#/" && await p.isVisible(".hdr"), p.url());
+t("home screen carries the wafer over", await p.evaluate(() => { const c = document.querySelector(".wn canvas"); return !!document.querySelector(".wn.no-gl") || c.width > 100; }), "no wafer");
+await p.click("[data-wn='2']");
+t("home wafer steps change the panel and its link", (await p.textContent(".wn-panel h2")) === "Print the pattern" && (await p.getAttribute(".wn-panel .btn", "href")) === `#/processes/${L.steps.lithography.id}` && (await p.textContent(".wn-panel .btn")).includes(` ${L.steps.lithography.n} `), await p.textContent(".wn-panel"));
 await p.goBack(); await p.waitForSelector(".lp h1", { timeout: 15000 }).catch(() => {});
 t("Back from the app returns to the landing page", !!(await p.$(".lp h1")), p.url());
+await p.close();
+
+// Lock, from a record page, goes back to the landing page (the unlock is set once, not on every load)
+p = await b.newPage(wide); p.on("pageerror", e => errs.push(e.message));
+await p.goto(base); await p.evaluate(([k, v]) => localStorage.setItem(k, v), [GATE_KEY, GATE_HASH]);
+await p.goto(base + "#/companies"); await p.reload(); await p.waitForSelector("#app h1");
+await p.click("#lockbtn"); await p.waitForSelector(".lp h1");
+t("Lock returns to the landing page", !new URL(p.url()).hash && !(await p.$(".gate")) && !(await p.evaluate(k => localStorage.getItem(k), GATE_KEY)), p.url());
+await p.close();
+
+// a landing link opens the matching part of the app
+p = await open(wide, true);
+await p.locator(".lp-go[data-enter='#/facilities']").click(); await p.waitForSelector("footer.foot", { state: "visible", timeout: 20000 });
+t("landing links open the matching page", new URL(p.url()).hash === "#/facilities" && (await p.textContent("#app h1")) === "Facilities", p.url());
+t("facilities page has no sideways scrolling", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "overflow");
 await p.close();
 
 p = await open({ ...phone, reducedMotion: "reduce" });

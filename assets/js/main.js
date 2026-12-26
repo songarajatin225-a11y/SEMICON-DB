@@ -56,7 +56,7 @@ async function render() {
   document.title = (out.title ? out.title + " · " : "") + "SEMINEXUS";
   if (out.after) try { out.after(app); } catch (e) { console.error(e); }
   fillClaims(app).catch(e => console.error(e));
-  if (!samePage) { window.scrollTo(0, 0); const h = app.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
+  if (!samePage) { if (!document.documentElement.classList.contains("landing")) window.scrollTo(0, 0); const h = app.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
   else if (facetFocus) app.querySelector(facetFocus)?.focus();
   else if (focusKey) { const el = focusKey.startsWith("#") ? app.querySelector(focusKey) : app.querySelector(`[data-fk="${focusKey}"]`); if (el) { el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); } }
   lastPath = pathKey;
@@ -65,6 +65,7 @@ async function render() {
 // ---------- events
 document.addEventListener("click", e => {
   const t = e.target;
+  document.querySelectorAll("details.menu[open]").forEach(d => { if (!d.contains(t) || t.closest(".menu>div")) d.open = false; });
   if (handleTableEvent(e)) return;
   const src = t.closest("[data-sources]"); if (src) { const ids = src.dataset.sources.split(","); openDrawer(`Evidence (${ids.length} source${ids.length > 1 ? "s" : ""})`, srcList(ids), { instant: e.detail === 0 }); return; }
   if (t.closest("[data-drawer-close]")) { closeDrawer(); return; }
@@ -112,7 +113,7 @@ function closeInstantly(cls) {
 document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); paletteOpen() ? closePalette() : openPalette(); return; }
   if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName) && !paletteOpen()) { e.preventDefault(); openPalette(); return; }
-  if (e.key === "Escape") { if (closeDrawer()) return; if (document.body.classList.contains("facets-open")) { closeInstantly("facets-open"); return; } if (document.body.classList.contains("nav-open")) { closeInstantly("nav-open"); $("#menubtn")?.setAttribute("aria-expanded", "false"); return; } }
+  if (e.key === "Escape") { const m = document.querySelector("details.menu[open]"); if (m) { m.open = false; m.querySelector("summary").focus(); return; } if (closeDrawer()) return; if (document.body.classList.contains("facets-open")) { closeInstantly("facets-open"); return; } if (document.body.classList.contains("nav-open")) { closeInstantly("nav-open"); $("#menubtn")?.setAttribute("aria-expanded", "false"); return; } }
 });
 // tooltips
 const tip = $("#tip");
@@ -127,8 +128,8 @@ document.addEventListener("scroll", () => (tip.hidden = true), true);
 setRenderer(render);
 registerActions({ palette: () => openPalette() });
 
-// ---------- boot
-(async function boot() {
+// ---------- boot (entry.js waits for `ready` before it swaps the landing page for the app)
+export const ready = (async function boot() {
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $("#kbdhint").textContent = "⌘ K";
   const app = $("#app");
   try {

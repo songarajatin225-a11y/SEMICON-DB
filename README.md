@@ -26,7 +26,7 @@ Built for TEAL's Laser & Photonics team. Evidence: Batch 1 (29 Sep 2026, pages r
 
 ## Features
 
-- **Command centre** with KPI cards, process-chain coverage, front-end/back-end/test split, regional and India distribution, evidence and source-tier breakdowns, review queue.
+- **Home** with an interactive wafer: pick a process step to see its leading makers and models. Search, browse tiles, site pipeline, latest milestones and market data follow; coverage and evidence breakdowns sit in one expandable section.
 - **Global search / command palette** (⌘K / Ctrl K, or `/`): fuzzy and typo-tolerant, synonyms (CVD ↔ chemical vapour deposition …), natural-language constraints (“200 mm SiC laser dicing equipment”, “laser dicing suppliers in Japan”, “equipment companies with India presence”). Records that don't publish a constrained value are shown as *partial* matches, never silently included or dropped. Recent and saved searches.
 - **Faceted explorers** for companies, products/models, suppliers and sources: multi-select, searchable, removable chips, bookmarkable URL state, table / grid / list views (remembered), column presets (Basic, Technical, Commercial, Supply chain, Source), show/hide columns, sorting, pagination, CSV/JSON export, copy table.
 - **Detail pages** for every entity with tabs, breadcrumbs, quick actions (save, compare, copy link, copy record JSON, print, relationship graph), sources next to the claims, conflict banners and record history.
@@ -128,7 +128,7 @@ Result: categories with no documented supplier fell from 91 to 70. Of those, 45 
 
 The site opens with a passcode screen, and the app and its data load only after the passcode is entered.
 - **What is stored:** the passcode is not in this repository. `assets/js/gate.js` holds only a salted PBKDF2-SHA256 verifier (600,000 iterations), checked in the browser with WebCrypto.
-- **How long it lasts:** an unlock is remembered on the device until **Lock** in the header is used.
+- **How long it lasts:** an unlock is remembered on the device until **Lock** in the header is used. Lock returns to the landing page.
 - **Legacy edition:** the legacy edition uses the same screen.
 - **Limits:** this is a client-side gate for a static GitHub Pages site. It keeps casual visitors out, but it is **not access control**, because the data files remain reachable at their public URLs. Anything confidential needs server-side protection.
 - **Changing the passcode:** generate a new salt and verifier, for example with Node's `crypto.pbkdf2Sync(code, salt, 600000, 32, "sha256")`, and replace `SALT` and `HASH` in `assets/js/gate.js`. Everyone then has to enter the new passcode.
@@ -137,7 +137,7 @@ The site opens with a passcode screen, and the app and its data load only after 
 ## Visual refresh (22 Nov 2026)
 
 - **Look and feel:** system UI typography, softer surfaces and a translucent header, plus refreshed light and dark tokens.
-- **Landing page:** the bare site address opens a public page with a scroll-driven wafer (WebGL, no libraries), then hands over to the passcode screen. It loads only the aggregate counts in `data/landing.json`; record links (`#/…`) skip it.
+- **Landing page:** the bare site address opens a public page with a scroll-driven wafer (WebGL, no libraries), then opens the passcode card on top of it. It loads only the aggregate counts in `data/landing.json`. Record links (`#/…`) go straight to the record when unlocked; when locked, the passcode card opens over the landing page and then leads to that record.
 - **Home page:** a new hero card, grouped stat cards, a facility status pipeline and the latest facility milestones.
 - **Charts:** validated colour palettes, one ordinal teal ramp for ordered states and one categorical palette for segments.
 - **Facilities:** a new `?status=` filter.

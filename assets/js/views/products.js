@@ -64,7 +64,7 @@ function list({ params }) {
     <button class="btn filters-toggle" data-facets-toggle>Filters${n ? ` (${n})` : ""}</button>
     <div class="seg" role="group" aria-label="View mode">${["table", "grid", "list"].map(v => `<button data-viewmode="${v}" data-scope="products" aria-pressed="${mode === v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</div>
     <a class="btn" href="#/compare">Compare (${ws.cmp("model").length})</a><button class="btn" data-savefilter="Products view">☆ Save view</button>
-    <span class="rescount">${plural(rows.length, "record")} of ${DB.models.length}</span></div>`;
+    <span class="rescount">${plural(rows.length, "record")}${rows.length < DB.models.length ? ` of ${DB.models.length}` : ""}</span></div>`;
   const hint = state.wafer?.length ? `<div class="callout">Wafer filter matches the diameter a source states, or a stated range that covers it (e.g. “up to 305 mm” covers 300 mm). ${DB.models.filter(m => !m.wafer).length} of ${DB.models.length} records publish no wafer size and are excluded by this filter.</div>` : "";
   const content = hint + (mode === "table" ? modelTable("products", rows, { title: "", sort: { k: "verification", d: 1 } })
     : !rows.length ? empty({ title: "No equipment matched your filters.", tips: ["removing one material constraint", "selecting a broader equipment category", "changing or removing the wafer size"] })

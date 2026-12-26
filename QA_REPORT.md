@@ -347,3 +347,9 @@ The layout, routes and features are unchanged. Changes:
 - Checked in screenshots: light and dark themes, 1920, 1300, 390 and 375 px widths, and with WebGL disabled.
 - Not tested: a physical phone or a real GPU (rendering was checked with a software GPU).
 - All Batch 21 evidence is from titles and search-result summaries; pages were not read directly.
+
+## One product: landing page and platform (26 Dec 2026)
+
+- `npm test`: 105 / 105, with benchmark 82 / 82. Build: 0 errors.
+- Smoke: 154 / 154 routes. Motion: 24 / 24. Gate: 20 / 20. Landing: 21 / 21, including Lock, landing links and the home wafer.
+- Checked in screenshots: light, dark and phone widths. Not tested: a physical phone or a real GPU.

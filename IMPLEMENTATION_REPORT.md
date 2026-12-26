@@ -808,3 +808,12 @@ The bundle is 411 KB gzipped.
 - **Market:** SEMI Q3 2026 billings and the December 2026 forecast, shown on the home page.
 - **4 models:** Advantest HA1210, MPVI128, M5241 and T5801.
 - **Counts:** 89 facilities in 21 countries, 33 programmes, 445 families, 624 models, 1,397 sources, 6,732 relationships, 4,236 claims, 12 conflicts.
+
+## One product: landing page and platform (26 Dec 2026)
+
+- **Shared design:** the platform now uses the landing page's typeface, palette, radii and buttons, in light and dark. Text is larger and most uppercase labels are gone.
+- **Flow:** the passcode card opens over the landing page, landing cards link into matching pages, and Lock returns to the landing page.
+- **Home:** the landing wafer became a process navigator. Six browse tiles replace the wall of statistics, which moved into an expandable section.
+- **Facilities:** a stage strip that filters the list, a country menu instead of a row of buttons, and a progress track on each site. Stages without a dated source are shown as such.
+- **Lists and records:** exports and secondary record actions moved into menus; duplicate counts and titles removed; conflict notices are calmer.
+- **Fixed:** sideways scrolling on the facilities page (desktop) and companies page (phone).

@@ -2,7 +2,7 @@
 // claims (several figures for one site are shown side by side as a conflict, never averaged), capacity,
 // technology, scheme and sources. Unknown fields stay empty.
 import { DB, get, hrefOf } from "../core/store.js";
-import { esc, uniq, countBy, sortedEntries } from "../core/util.js";
+import { esc, uniq, countBy, sortedEntries, plural } from "../core/util.js";
 import { href } from "../core/router.js";
 import { pageHead, crumbs, link, empty, specTable, srcBtn, quickActions, val, bars, kpi, conf, badge } from "../ui/components.js";
 import { dataTable } from "../ui/table.js";
@@ -70,17 +70,27 @@ export function indiaTileMap(list) {
 function list({ params } = { params: new URLSearchParams() }) {
   const st = params.get("state"), ct = params.get("country"), sc = params.get("status");
   const F = (DB.facilities || []).filter(f => (!st || f.state === st) && (!ct || f.country === ct) && (!sc || (f.status_class || "UNKNOWN") === sc));
+  const pool = (DB.facilities || []).filter(f => (!st || f.state === st) && (!ct || f.country === ct));
   const nC = uniq((DB.facilities || []).map(f => f.country)).length;
   const html = pageHead({ eyebrow: "Ecosystem", title: "Facilities", crumb: [["Home", "#/"], ["Facilities", null]],
-    lede: `Site-level records: one row per physical fab, OSAT/ATMP, packaging or equipment plant, with a dated status history, investment as reported (conflicting figures shown side by side), capacity, technology and sources. Coverage: India's ISM-approved units and equipment plant, plus major fabs, packaging and back-end sites in ${nC} countries. Company-level fab and OSAT records remain under Fabs and OSAT / ATMP. Status uses the controlled vocabulary (announced → planned → under construction → equipment installation → pilot → ramp → production; paused, cancelled, closed) while keeping each source's own milestone wording.` })
-    + `${st || ct || sc ? `<div class="callout">Filtered to <b>${esc([st, ct, sc && classLabel(sc)].filter(Boolean).join(" · "))}</b>. <a href="#/facilities">Show all facilities</a></div>` : ""}<div class="kpis">${kpi({ v: F.length, l: "Facilities (site level)" })}${kpi({ v: uniq(F.map(f => f.country)).length, l: "Countries", s: `${uniq(F.map(f => f.state)).length} states / regions` })}${kpi({ v: F.filter(statusOk).length, l: "Pilot or production" })}${kpi({ v: F.filter(f => f.investment_conflict).length, l: "Investment conflicts", href: "#/quality" })}</div>
-    <div class="grid g2 sec"><div class="panel"><h2>By status class (latest captured milestone)</h2>${pipelineBars(F, { lw: 160 })}<p class="note">Status is the latest dated milestone in a cited source. A facility approved in 2024 with no later source stays “Approved” or “Foundation laid” — progress is not assumed.</p></div>
-      <div class="panel"><h2>By type</h2>${bars(sortedEntries(countBy(F, f => f.facility_type)).map(([l, v]) => ({ l, v })), { lw: 230 })}</div></div>
-    <div class="row" style="flex-wrap:wrap;gap:6px">${uniq((DB.facilities || []).map(f => f.country)).map(c => `<a class="btn sm${c === ct ? " primary" : ""}" href="${href("/facilities", { country: c })}">${esc(c)} <span class="k">${DB.facilities.filter(f => f.country === c).length}</span></a>`).join("")}</div>
-    <section class="sec">${facilityTable(F)}</section>
-    <div class="grid g2 sec"><div class="panel"><h2>India — facilities by state</h2>${indiaTileMap((DB.facilities || []).filter(f => f.country === "India"))}</div><div class="panel"><h2>India — state table</h2>${stateTable((DB.facilities || []).filter(f => f.country === "India"))}</div></div>
-    ${(DB.intel.programs || []).length ? `<div class="panel sec"><h2>Programmes</h2>${DB.intel.programs.map(p => `<h3>${esc(p.name)}</h3>${specTable(p.facts.map(x => [x.label, `${esc(x.value)} ${srcBtn(x.source_ids)}`]))}`).join("")}</div>` : ""}`;
+    lede: `Every fab, packaging plant and equipment factory we track, in ${nC} countries. A site’s stage is its latest dated milestone in a cited source.` })
+    + `<nav class="stages" aria-label="Filter by stage">${CLASS_ORDER.filter(c => pool.some(f => f.status_class === c)).map(c => { const n = pool.filter(f => f.status_class === c).length; return `<a href="${href("/facilities", { country: ct, state: st, status: c === sc ? null : c })}"${c === sc ? ' aria-current="true"' : ""}><b>${n}</b><i style="--w:${(n / Math.max(...CLASS_ORDER.map(k => pool.filter(f => f.status_class === k).length))).toFixed(3)}"></i><span>${esc(classLabel(c))}</span></a>`; }).join("")}</nav>
+    <div class="toolbar"><select class="select" data-param="country" aria-label="Country"><option value="">All countries</option>${sortedEntries(countBy(DB.facilities, f => f.country)).map(([c, n]) => `<option value="${esc(c)}"${c === ct ? " selected" : ""}>${esc(c)} (${n})</option>`).join("")}</select>
+      ${st ? `<span class="fchip">${esc(st)}<button data-setparam="state=" aria-label="Remove ${esc(st)}">×</button></span>` : ""}${st || ct || sc ? `<a class="btn sm" href="#/facilities">Clear filters</a>` : ""}
+      <span class="rescount">${plural(F.length, "site")} · ${F.filter(statusOk).length} in pilot or production</span></div>
+    ${facilityTable(F)}
+    <div class="grid g2 sec"><div class="panel"><h2>India by state</h2>${indiaTileMap((DB.facilities || []).filter(f => f.country === "India"))}</div><div class="panel"><h2>By type</h2>${bars(sortedEntries(countBy(F, f => f.facility_type)).map(([l, v]) => ({ l, v })), { lw: 230 })}</div></div>
+    <div class="panel sec"><h2>India state table</h2><div class="xscroll">${stateTable((DB.facilities || []).filter(f => f.country === "India"))}</div></div>
+    <p class="note">Company-level records are under <a href="#/fabs">Fabs</a> and <a href="#/osats">OSAT / ATMP</a>. Incentives are under <a href="#/intelligence/policy">Policy and programmes</a>.</p>`;
   return { title: "Facilities", html };
+}
+
+// Where a site stands, in plain stages. A stage is filled only when a cited source dates it; gaps stay visibly open.
+const TRACK = [["Announced", ["ANNOUNCED"]], ["Approved", ["PLANNED", "APPROVED", "SITE_ACQUIRED"]], ["Construction", ["FOUNDATION_LAID", "UNDER_CONSTRUCTION"]], ["Tools in", ["EQUIPMENT_INSTALLATION"]], ["Pilot", ["PILOT_PRODUCTION", "RAMP"]], ["Production", ["OPERATIONAL", "PRODUCTION", "EXPANDED"]]];
+function track(f) {
+  const halted = ["PAUSED", "CANCELLED", "CLOSED"].includes(f.status);
+  return `<ol class="track${halted ? " halted" : ""}" aria-label="Site progress">${TRACK.map(([l, ks]) => { const h = f.status_history.filter(x => ks.includes(x.status))[0], cur = ks.includes(f.status);
+    return `<li class="${h ? "done" : ""}"${cur ? ' aria-current="step"' : ""}><b>${l}</b><span>${h ? esc(h.date) : "No dated source"}</span></li>`; }).join("")}${halted ? `<li class="stop" aria-current="step"><b>${esc(STATUS_LABEL[f.status])}</b><span>${esc(f.status_date || "")}</span></li>` : ""}</ol>`;
 }
 
 function detail(f) {
@@ -88,7 +98,7 @@ function detail(f) {
     <div class="ehead"><div class="eyebrow">${esc(f.id)} · ${esc(f.facility_type)}</div><h1 class="pt">${esc(f.name)}</h1>
       <div class="kv"><dl><dt>Operator</dt><dd>${f.operator_ids.length ? f.operator_ids.map(x => link(x)).join(", ") : esc(f.operator)}</dd></dl><dl><dt>Location</dt><dd>${esc(f.city)}, ${esc(f.state)}, ${link(f.country_id)}</dd></dl>
         <dl><dt>Latest captured status</dt><dd>${statusPill(f)}</dd></dl><dl><dt>Confidence</dt><dd>${conf(f.confidence)} ${badge(f.verification)}</dd></dl></div>
-      <div class="row" style="margin-top:8px">${srcBtn(f.source_ids)}</div>${quickActions(f.id)}</div>
+      <div class="row" style="margin-top:8px">${srcBtn(f.source_ids)}</div>${track(f)}${quickActions(f.id)}</div>
     ${conflictsFor(f.id)}
     <div class="grid g2"><div class="panel"><h2>Facility profile</h2>${specTable([["Operator (as named)", esc(f.operator)], ["Partners", f.partners.length ? f.partners.map(esc).join("<br>") : `<span class="na">None named in reviewed sources</span>`],
       ["Scheme / incentive", `${val(f.scheme)}${(f.program_ids || []).length ? `<span class="sub">Programme: ${f.program_ids.map(id => { const p = DB.intel.programs.find(x => x.id === id); return `<a href="#/intelligence/policy">${esc(p?.name || id)}</a>`; }).join(", ")}</span>` : ""}`], ["Approval date", val(f.approval_date)], ["Investment (as reported)", investText(f)], ["Capacity", val(f.capacity)], ["Technology", val(f.technology)], ["Wafer size", val(f.wafer_size)],

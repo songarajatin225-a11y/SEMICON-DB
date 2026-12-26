@@ -1,25 +1,8 @@
 // Public landing page, shown at the bare site address before the passcode screen.
 // It loads only aggregate counts (data/landing.json); no records are downloaded until the visitor is unlocked.
 import { createWafer } from "./wafer.js";
+import { STEPS, KEYS, HERO } from "./process.js";
 
-const STEPS = [
-  { k: "wafer", t: "Start with bare silicon", d: "A crystal is grown, sliced and polished until the wafer is a mirror.", u: "wafer-making models" },
-  { k: "deposition", t: "Deposit a film", d: "Layers thinner than a wavelength of light go down. Their thickness is what gives the wafer its colour.", u: "deposition models" },
-  { k: "lithography", t: "Print the pattern", d: "Under yellow light, which leaves the resist unexposed, a scanner steps from die to die.", u: "lithography and resist models" },
-  { k: "etch", t: "Etch it in", d: "Plasma removes what the resist leaves open, and the pattern becomes structure.", u: "etch models" },
-  { k: "test", t: "Probe every die", d: "Needles touch down on each die and sort the good ones from the bad.", u: "wafer probe models" },
-  { k: "dicing", t: "Cut it apart", d: "A blade or laser runs down the streets, and one wafer becomes hundreds of chips.", u: "dicing models" },
-];
-// Process state at the end of each stage; scrolling interpolates between neighbours.
-const HERO = { film: 1, print: 1, etch: 1, amber: 0, test: 0, dice: 0 };
-const KEYS = [
-  { film: 0, print: 0, etch: 0, amber: 0, test: 0, dice: 0 },
-  { film: 1, print: 0, etch: 0, amber: 0, test: 0, dice: 0 },
-  { film: 1, print: 1, etch: 0, amber: 1, test: 0, dice: 0 },
-  { film: 1, print: 1, etch: 1, amber: 0, test: 0, dice: 0 },
-  { film: 1, print: 1, etch: 1, amber: 0, test: 1, dice: 0 },
-  { film: 1, print: 1, etch: 1, amber: 0, test: 1, dice: 1 },
-];
 const STATUS = [["ANNOUNCED", "Announced"], ["PLANNED", "Planned"], ["UNDER_CONSTRUCTION", "Under construction"], ["EQUIPMENT_INSTALLATION", "Tools going in"], ["PILOT", "Pilot"], ["PRODUCTION", "In production"]];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -35,6 +18,7 @@ function markup(L) {
   <div class="lp-back" aria-hidden="true"><div class="lp-amber"></div><div class="lp-disc"></div><canvas></canvas></div>
   <header class="lp-nav"><span class="lp-brand">${LOGO}SEMINEXUS</span>
     <nav aria-label="Page"><button type="button" data-to="story">Process</button><button type="button" data-to="inside">What’s inside</button></nav>
+    <button type="button" class="lp-theme" data-theme-toggle aria-label="Switch colour theme"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
     <button type="button" class="lp-btn sm" data-enter>Enter</button></header>
   <main>
     <section class="lp-hero"><div class="lp-copy">
@@ -44,7 +28,7 @@ function markup(L) {
     </div></section>
 
     <section class="lp-story" id="lp-story" aria-label="How a wafer becomes chips"><div class="lp-pin">
-      <div class="lp-steps">${STEPS.map((s, i) => `<article class="lp-step${i ? "" : " on"}"><h2>${s.t}</h2><p>${s.d}</p><p class="lp-count"><b>${n(L.steps[s.k])}</b> ${s.u} in the database</p></article>`).join("")}</div>
+      <div class="lp-steps">${STEPS.map((s, i) => `<article class="lp-step${i ? "" : " on"}"><h2>${s.t}</h2><p>${s.d}</p><button type="button" class="lp-count" data-enter="#/processes/${L.steps[s.k].id}"><b>${n(L.steps[s.k].n)}</b> ${s.u} <span aria-hidden="true">→</span></button></article>`).join("")}</div>
       <ol class="lp-rail">${STEPS.map((s, i) => `<li><button type="button" data-step="${i}"${i ? "" : ' aria-current="step"'} aria-label="${s.t}"><i></i></button></li>`).join("")}</ol>
     </div></section>
 
@@ -55,11 +39,11 @@ function markup(L) {
           <article class="lp-card evidence" data-seen><h3>From claim to source</h3>
             <ol class="lp-chain"><li><small>Claim</small>TSMC plans a 2 nm fab in Brazos County, Texas</li><li><small>Status</small>Announced, 17 December 2026</li><li><small>Source</small>Focus Taiwan, numbered and linked</li><li><small>Not found</small>Production date, so it is left blank</li></ol></article>
           <article class="lp-card sites" data-seen><h3>${n(c.facilities)} sites in ${n(c.facility_countries)} countries</h3><p>Each site’s stage is its latest dated milestone, never a guess.</p>
-            <ul class="lp-bars">${STATUS.map(([k, l], i) => `<li><b>${site[k] || 0}</b><i style="--h:${((site[k] || 0) / top).toFixed(3)};--i:${i}"></i><span>${l}</span></li>`).join("")}</ul></article>
+            <ul class="lp-bars">${STATUS.map(([k, l], i) => `<li><b>${site[k] || 0}</b><i style="--h:${((site[k] || 0) / top).toFixed(3)};--i:${i}"></i><span>${l}</span></li>`).join("")}</ul><button type="button" class="lp-go" data-enter="#/facilities">Browse sites</button></article>
           <article class="lp-card graph" data-seen><h3>${n(c.relationships)} connections</h3><p>Go from a company to its tools, the steps they perform and the fabs that need them.</p>
-            <svg viewBox="0 0 320 120" role="img" aria-label="Company, model, process and fab linked in a chain"><path pathLength="1" d="M40 78 C70 78 82 34 118 34 S170 84 202 84 S252 40 282 40"/><g><circle cx="40" cy="78" r="8"/><circle cx="118" cy="34" r="8"/><circle cx="202" cy="84" r="8"/><circle cx="282" cy="40" r="8"/></g><g class="t"><text x="40" y="104">Company</text><text x="118" y="16">Model</text><text x="202" y="110">Process</text><text x="282" y="22">Fab</text></g></svg></article>
-          <article class="lp-card policy"><h3>${n(c.programs)} policy programmes</h3><p>Chip acts, tax credits and export controls, linked to the sites that name them.</p></article>
-          <article class="lp-card clash"><h3>${n(c.conflicts)} open conflicts</h3><p>When sources disagree, both figures stay visible until one is settled.</p></article>
+            <svg viewBox="0 0 320 120" role="img" aria-label="Company, model, process and fab linked in a chain"><path pathLength="1" d="M40 78 C70 78 82 34 118 34 S170 84 202 84 S252 40 282 40"/><g><circle cx="40" cy="78" r="8"/><circle cx="118" cy="34" r="8"/><circle cx="202" cy="84" r="8"/><circle cx="282" cy="40" r="8"/></g><g class="t"><text x="40" y="104">Company</text><text x="118" y="16">Model</text><text x="202" y="110">Process</text><text x="282" y="22">Fab</text></g></svg><button type="button" class="lp-go" data-enter="#/companies">Browse companies</button></article>
+          <article class="lp-card policy"><h3>${n(c.programs)} policy programmes</h3><p>Chip acts, tax credits and export controls, linked to the sites that name them.</p><button type="button" class="lp-go" data-enter="#/intelligence/policy">Read the programmes</button></article>
+          <article class="lp-card clash"><h3>${n(c.conflicts)} open conflicts</h3><p>When sources disagree, both figures stay visible until one is settled.</p><button type="button" class="lp-go" data-enter="#/quality?tab=conflicts">See the conflicts</button></article>
         </div></section>
     </div>
 
@@ -70,8 +54,9 @@ function markup(L) {
 
 const loadCss = () => new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = new URL("../../css/landing.css", import.meta.url).href; l.onload = l.onerror = () => res(l); document.head.appendChild(l); });
 
-// Shows the page and resolves once the visitor may go in. `unlock({ onBack })` resolves true when unlocked, false when they went back.
-export async function showLanding(unlock) {
+// Shows the page and resolves once the visitor is in the app. `unlock({ onBack })` resolves true when unlocked, false when they went back.
+// `openApp(route)` loads the app behind the page. `target` is the record link the visitor arrived with, if any: the passcode card then opens at once.
+export async function showLanding({ unlock, openApp, target = null }) {
   const [L, css] = await Promise.all([fetch("data/landing.json").then(r => { if (!r.ok) throw new Error("landing.json " + r.status); return r.json(); }), loadCss()]);
   const root = document.documentElement, lp = document.createElement("div");
   lp.className = "lp"; lp.innerHTML = markup(L); document.body.appendChild(lp);
@@ -124,16 +109,27 @@ export async function showLanding(unlock) {
   document.fonts?.ready.then(() => { if (alive) { measure(); wake(); } });
 
   return new Promise(resolve => {
-    const leave = () => { alive = false; cancelAnimationFrame(raf); ac.abort(); seen.disconnect(); wafer?.dispose(); lp.remove(); css.remove(); root.classList.remove("landing", "lp-ready"); scrollTo(0, 0); resolve(); };
-    const enter = async from => { lp.inert = true; const ok = await unlock({ onBack: true }); if (ok) leave(); else { lp.inert = false; from?.focus({ preventScroll: true }); } };
+    const close = () => { alive = false; cancelAnimationFrame(raf); ac.abort(); seen.disconnect(); wafer?.dispose(); lp.remove(); css.remove(); root.classList.remove("landing", "lp-ready"); scrollTo(0, 0); document.querySelector("#app h1")?.focus({ preventScroll: true }); };
+    const enter = async (from, route) => {
+      if (lp.inert) return;
+      lp.inert = true;
+      if (!(await unlock({ onBack: true }))) { lp.inert = false; if (/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); (from || $(".lp-hero [data-enter]")).focus({ preventScroll: true }); return; }
+      lp.insertAdjacentHTML("beforeend", `<div class="lp-opening" role="status">Opening the database…</div>`);
+      await openApp(route);
+      // cross-fade from the page to the app where the browser can; otherwise swap
+      if (document.startViewTransition && !calm.matches) await document.startViewTransition(close).updateCallbackDone.catch(() => {}); else close();
+      resolve();
+    };
     on(lp, "click", e => {
       const t = e.target.closest("button"); if (!t) return;
-      if (t.matches("[data-enter]")) enter(t);
+      if (t.matches("[data-enter]")) enter(t, t.dataset.enter || "#/");
+      else if (t.matches("[data-theme-toggle]")) { const dark = (root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark", next = dark ? "light" : "dark"; root.setAttribute("data-theme", next); try { localStorage.setItem("semicondb:theme", JSON.stringify(next)); } catch { /* storage blocked */ } }
       else if (t.dataset.to) { measure(); go(t.dataset.to === "story" ? geo.story + 2 : $("#lp-" + t.dataset.to).getBoundingClientRect().top + scrollY - 60); }
       else if (t.dataset.step) { measure(); go(geo.story + geo.len * ((+t.dataset.step + .6) / STEPS.length)); }
       else if (t.matches(".lp-pause")) { const p = lp.classList.toggle("paused"); t.setAttribute("aria-pressed", p); t.textContent = p ? "Play" : "Pause"; }
     });
-    // a record link pasted while the landing page is open goes straight to the passcode screen or the record
-    on(window, "hashchange", () => { if (/^#\//.test(location.hash)) enter(null); });
+    // a record link pasted while the landing page is open asks for the passcode, then opens that record
+    on(window, "hashchange", () => { if (/^#\//.test(location.hash)) enter(null, location.hash); });
+    if (target) enter(null, target);
   });
 }

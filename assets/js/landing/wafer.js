@@ -65,7 +65,8 @@ void main(){
   o = vec4(colr * alpha, alpha);
 }`;
 
-export function createWafer(canvas) {
+// box() gives the drawing area in CSS pixels; the landing page uses the window, the home screen its own stage.
+export function createWafer(canvas, box = () => ({ w: innerWidth, h: innerHeight })) {
   const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
   if (!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -78,7 +79,7 @@ export function createWafer(canvas) {
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(prog, "a"), 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries(["uC", "uS", "uSpin", "uTilt", "uFilm", "uPrint", "uEtch", "uAmber", "uTest", "uDice", "uShot"].map(n => [n, gl.getUniformLocation(prog, n)]));
   let ratio = Math.min(devicePixelRatio || 1, 1.75), slow = 0;
-  const size = () => { canvas.width = Math.round(innerWidth * ratio); canvas.height = Math.round(innerHeight * ratio); gl.viewport(0, 0, canvas.width, canvas.height); };
+  const size = () => { const { w, h } = box(); canvas.width = Math.max(1, Math.round(w * ratio)); canvas.height = Math.max(1, Math.round(h * ratio)); gl.viewport(0, 0, canvas.width, canvas.height); };
   size();
   return {
     resize: size,

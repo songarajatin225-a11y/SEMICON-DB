@@ -60,7 +60,7 @@ export function srcList(ids) {
 // ---- page furniture
 export function crumbs(items) { return `<nav aria-label="Breadcrumb"><ol class="crumbs">${items.map(([l, h], i) => `<li>${h && i < items.length - 1 ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="${i === items.length - 1 ? "page" : "false"}">${esc(l)}</span>`}</li>`).join("")}</ol></nav>`; }
 export function pageHead({ eyebrow, title, lede, crumb, actions = "" }) {
-  return `${crumb ? crumbs(crumb) : ""}<div class="row sp" style="align-items:flex-start"><div class="grow">${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}<h1 class="pt">${esc(title)}</h1></div>${actions ? `<div class="row">${actions}</div>` : ""}</div>${lede ? `<p class="lede">${lede}</p>` : ""}`;
+  return `${crumb ? crumbs(crumb) : ""}<div class="row sp" style="align-items:flex-start"><div class="grow">${eyebrow && !crumb ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}<h1 class="pt">${esc(title)}</h1></div>${actions ? `<div class="row">${actions}</div>` : ""}</div>${lede ? `<p class="lede">${lede}</p>` : ""}`;
 }
 export function tabs(base, active, list) {
   return `<div class="tabs" role="tablist">${list.map(([id, label, n]) => `<a role="tab" href="${base}${id === list[0][0] ? "" : "?tab=" + id}" aria-selected="${id === active}">${esc(label)}${n != null ? `<span class="n">${n}</span>` : ""}</a>`).join("")}</div>`;
@@ -96,16 +96,13 @@ const REPO_ISSUES = "https://github.com/songarajatin225-a11y/SEMICON-DB/issues/n
 function correctionLink(id) {
   const title = `Correction: ${id}`;
   const body = `Record: ${id}\nPage: ${location.href}\n\nWhat is wrong or missing:\n\nEvidence (URL of an official or primary source):\n\nSuggested change:\n`;
-  return `<a class="btn sm" href="${REPO_ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}" target="_blank" rel="noopener noreferrer" title="Opens a pre-filled GitHub issue">Suggest a correction ↗</a>`;
+  return `<a href="${REPO_ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}" target="_blank" rel="noopener noreferrer" title="Opens a pre-filled GitHub issue">Suggest a correction ↗</a>`;
 }
 export function quickActions(id, { compare, extra = [] } = {}) {
   const saved = ws.isSaved(id);
   return `<div class="qa" role="group" aria-label="Quick actions">
     <button class="btn sm" data-save="${esc(id)}" aria-pressed="${saved}">${saved ? "★ Saved" : "☆ Save"}</button>
     ${compare ? `<button class="btn sm" data-cmp-toggle="${esc(compare)}|${esc(id)}" aria-pressed="${ws.cmp(compare).includes(id)}">${ws.cmp(compare).includes(id) ? "✓ In compare" : "+ Compare"}</button>` : ""}
-    <button class="btn sm" data-copylink="1">Copy link</button>
-    <button class="btn sm" data-copyrecord="${esc(id)}">Copy record (JSON)</button>
-    <button class="btn sm" data-print="1">Print</button>
     <a class="btn sm" href="#/graph/${encodeURIComponent(id)}">Relationship graph</a>
-    ${extra.join("")}${correctionLink(id)}</div>`;
+    ${extra.join("")}<details class="menu"><summary class="btn sm">More</summary><div><button data-copylink="1">Copy link</button><button data-copyrecord="${esc(id)}">Copy record as JSON</button><button data-print="1">Print</button>${correctionLink(id)}</div></details></div>`;
 }

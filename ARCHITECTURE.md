@@ -71,8 +71,11 @@ Semantic landmarks, skip link, one `h1` per page (focused on navigation), labell
 
 ## Landing page (26 Dec 2026)
 
-- `index.html` adds `html.landing` when the address has no hash. `entry.js` then loads `assets/js/landing/landing.js` and `assets/css/landing.css`; other visits never download them.
+- `index.html` adds `html.landing` when the address has no record link or the site is locked. `entry.js` then loads `assets/js/landing/landing.js` and `assets/css/landing.css`; other visits never download them.
 - `landing/wafer.js` draws the wafer with one WebGL2 fragment shader. Process steps are uniforms set from the scroll position. Without WebGL2 a CSS disc is shown.
 - `data/landing.json` holds aggregate counts only, written by the build. No record data is fetched before unlocking.
-- "Enter" calls `ensureUnlocked({ onBack: true })`; Back or Escape returns to the landing page.
+- "Enter" calls `ensureUnlocked({ onBack: true })`, which opens the passcode card over the page; Back or Escape closes it. After unlocking, `main.js` renders behind the landing page, which is then removed (with a view transition where supported).
+- `lock()` clears the unlock and goes to the bare address, so it always ends on the landing page. A page restored from the back cache while locked reloads.
+- `landing/process.js` holds the six process steps, shared by the landing page, the home screen wafer (`ui/wafer-nav.js`) and the build.
+- Both halves use the colour, type and radius tokens in `assets/css/app.css`; `landing.css` defines none of its own.
 - The font is Archivo (SIL OFL 1.1, licence in `assets/fonts/`), self-hosted.
